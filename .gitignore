@@ -1,0 +1,7 @@
+build*/
+results/*
+!results/.gitkeep
+.cook.env
+*.out
+.DS_Store
+__pycache__/

@@ -1,0 +1,77 @@
+# WarpKV
+
+Paged decode attention and Split-KV laboratory.
+
+## Implemented milestone
+
+- Single-query decode per head over a paged FP32 KV cache (page size 16).
+- One warp per head/split with online stable softmax and register accumulation.
+- A second kernel merges partial maximum, denominator and weighted value states.
+- Splits 1, 2, 4 and 8 checked against an independent CPU dense-softmax oracle.
+- Reversed physical page mapping, ragged dimensions and empty splits exercised.
+
+Inputs: query [heads,dim], page table [heads,ceil(tokens/16)] and physical K/V
+[physical_pages,16,dim]. Each head has its own page table. Supported CLI limits:
+heads <=32, tokens <=8192, dim <=256. Decode attends all existing tokens;
+there is no prefill or arbitrary attention mask. The scratch allocation is
+heads × splits × (dim+2) FP32 values, with no full attention score matrix.
+
+Adaptive dispatch, cache append/eviction, GQA, FP16, INT8/INT4 quantization,
+PyTorch bindings, Triton and prefill attention remain future work. Timings compare
+split choices, not a vendor attention baseline, and make no speedup claim.
+
+## Local checks (Mac or Linux, no CUDA required)
+
+```bash
+bash scripts/test-local.sh
+```
+
+When Python 3 and rsync are present, CTest also verifies the remote workflow
+with a local SSH/Slurm test double. It does not contact COOK.
+
+## GPU build (Linux NVIDIA host, inside an allocation on COOK)
+
+```bash
+cmake -S . -B build-gpu -DENABLE_CUDA=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=native
+cmake --build build-gpu --parallel 4
+ctest --test-dir build-gpu --output-on-failure
+./build-gpu/warpkv 4 131 64
+```
+
+Compiler/toolkit compatibility is checked by CMake on the target host. The prior
+plan reports CUDA 12.6.3, GCC 11.5 and CMake 3.31.10; these are not verified in
+this checkout. CUDA 12.6 cannot compile native Blackwell code; use a compatible
+newer toolkit for Blackwell, or select a supported T4/1080 Ti allocation.
+
+## COOK remote execution
+
+```bash
+bash scripts/cook.sh inspect
+# Edit config/modules.sh with the discovered CUDA/GCC/NCCL module names.
+bash scripts/cook.sh submit gtx
+bash scripts/cook.sh status
+bash scripts/cook.sh fetch
+```
+
+SSH uses config/ssh_config for cook.cs.umass.edu and ankitpanda@umass.edu.
+Connect to the university VPN if required; authenticate through your local SSH
+agent or terminal prompt. No passwords or private keys belong in this repository.
+The scripts use the SSH config directly and do not change ~/.ssh/config.
+
+`submit` syncs source without deleting remote files, creates an independent
+source snapshot under ~/gpu-projects/WarpKV/runs/, and queues a 15-minute
+single-node Slurm job. Pass a discovered partition name instead of gtx when
+needed. The batch file requests 1 GPU(s), four CPUs and 8 GiB RAM.
+Existing remote starter directories are preserved. Compilation, GPU inspection,
+tests and benchmarks execute inside the allocation. No CUDA_VISIBLE_DEVICES
+is set. Job IDs, source checksums, tool versions, topology, validation output,
+CSV and exit status are retained. A failed build/test stops the job.
+
+`fetch` retrieves snapshots and results under results/remote/. Check exit-code.txt,
+tests.txt, benchmark.csv and Slurm accounting; COMPLETED alone is insufficient.
+
+## Status and references
+
+See docs/STATUS.md for the actual validation performed, and docs/REFERENCES.md
+for the primary API documentation used. GPU measurements are generated only by
+successful runs; no benchmark results are bundled as evidence of performance.

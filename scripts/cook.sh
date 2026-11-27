@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+PROJECT=$(basename "$ROOT")
+case "$PROJECT" in TensorForge|WarpKV|CollectiveForge) ;; *) echo 'Unexpected project directory' >&2; exit 2;; esac
+REMOTE="gpu-projects/$PROJECT"
+SSH=(ssh -F "$ROOT/config/ssh_config" cook-gpu)
+# rsync parses quotes in -e itself; shell-style backslash escaping is not
+# supported by macOS openrsync. Double quotes preserve paths with spaces.
+RSH="ssh -F \"$ROOT/config/ssh_config\""
+ACTION=${1:-help}
+case "$ACTION" in
+  inspect)
+    "${SSH[@]}" 'hostname; command -v sbatch; command -v rsync; module avail 2>&1; sinfo -o "%P %a %l %G"; if [ -d ~/gpu-projects ]; then ls -la ~/gpu-projects; fi'
+    ;;
+  sync)
+    "${SSH[@]}" "mkdir -p $REMOTE"
+    rsync -az -e "$RSH" --exclude='.git/' --exclude='build*/' --exclude='results/' --exclude='runs/' \
+      "$ROOT/" "cook-gpu:$REMOTE/"
+    ;;
+  submit)
+    PARTITION=${2:-gtx}
+    [[ "$PARTITION" =~ ^[a-zA-Z0-9_-]+$ ]] || { echo 'Invalid partition' >&2; exit 2; }
+    bash "$0" sync
+    # Freeze a separate source snapshot before queueing. Subsequent syncs cannot alter it.
+    "${SSH[@]}" bash -s -- "$REMOTE" "$PARTITION" <<'REMOTE_SCRIPT'
+set -euo pipefail
+project=$1
+partition=$2
+run="$project/runs/$(date -u +%Y%m%dT%H%M%SZ)-$$"
+mkdir -p "$run"
+tar -C "$project" --exclude='./runs' --exclude='./results' --exclude='./build*' -cf - . | tar -C "$run" -xf -
+cd "$run"
+echo "Source snapshot: $PWD"
+sbatch --partition="$partition" cook.sbatch
+REMOTE_SCRIPT
+    ;;
+  status) "${SSH[@]}" 'squeue -u "$(id -un)"; sacct -S today --format=JobID,JobName,State,Elapsed,ExitCode' ;;
+  fetch)
+    mkdir -p "$ROOT/results/remote"
+    rsync -az -e "$RSH" --exclude='build*/' "cook-gpu:$REMOTE/runs/" "$ROOT/results/remote/"
+    ;;
+  *) echo 'Usage: scripts/cook.sh {inspect|sync|submit [partition]|status|fetch}'; exit 2 ;;
+esac

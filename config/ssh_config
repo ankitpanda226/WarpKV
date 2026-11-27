@@ -1,0 +1,7 @@
+Host cook-gpu
+    HostName cook.cs.umass.edu
+    User ankitpanda@umass.edu
+    ConnectTimeout 15
+    ServerAliveInterval 30
+    ServerAliveCountMax 3
+    ForwardAgent no

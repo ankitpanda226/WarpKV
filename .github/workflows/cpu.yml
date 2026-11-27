@@ -1,0 +1,8 @@
+name: CPU references
+on: [push, pull_request]
+jobs:
+  references:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/test-local.sh

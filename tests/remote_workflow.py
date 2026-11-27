@@ -1,0 +1,68 @@
+"""Exercise real rsync/tar with a local SSH/Slurm test double; no network."""
+from pathlib import Path
+import os
+import shutil
+import subprocess
+import tempfile
+
+repository = Path(__file__).resolve().parents[1]
+with tempfile.TemporaryDirectory(prefix='cook-workflow-') as tmp:
+    root = Path(tmp)
+    remote = root / 'remote'
+    remote.mkdir()
+    binaries = root / 'bin'
+    binaries.mkdir()
+    ssh = binaries / 'ssh'
+    ssh.write_text('''#!/usr/bin/env bash
+set -euo pipefail
+if [ "$1" = -F ]; then shift 2; fi
+[ "$1" = cook-gpu ] || exit 2
+shift
+cd "$MOCK_COOK_HOME"
+exec bash -c "$*"
+''')
+    ssh.chmod(0o755)
+    sbatch = binaries / 'sbatch'
+    sbatch.write_text('''#!/usr/bin/env bash
+set -euo pipefail
+test -f cook.sbatch
+test -f kernels/main.cu
+printf 'Submitted batch job 12345\\n'
+''')
+    sbatch.chmod(0o755)
+    env = dict(os.environ, PATH=str(binaries) + ':' + os.environ['PATH'],
+               MOCK_COOK_HOME=str(remote))
+    local = root / 'path with spaces' / repository.name
+    shutil.copytree(repository, local,
+                    ignore=shutil.ignore_patterns('.git', 'build*', 'results', '__pycache__'))
+    script = local / 'scripts/cook.sh'
+    def run(*args):
+        return subprocess.run(['bash', str(script), *args], env=env,
+                              capture_output=True, text=True)
+    submitted = run('submit', 'gtx')
+    if submitted.returncode:
+        raise RuntimeError(submitted.stdout + submitted.stderr)
+    project = remote / 'gpu-projects' / repository.name
+    snapshots = list((project / 'runs').iterdir())
+    assert len(snapshots) == 1
+    snapshot = snapshots[0]
+    assert not (project / '.git').exists()
+    assert not (project / 'build-cpu').exists()
+    assert not (snapshot / 'runs').exists()
+    original = (snapshot / 'kernels/main.cu').read_text()
+    (project / 'kernels/main.cu').write_text('modified after submission')
+    assert (snapshot / 'kernels/main.cu').read_text() == original
+    results = snapshot / 'results/cook-12345'
+    results.mkdir(parents=True)
+    (results / 'benchmark.csv').write_text('synthetic workflow fixture only')
+    fetched = run('fetch')
+    if fetched.returncode:
+        raise RuntimeError(fetched.stdout + fetched.stderr)
+    assert (local / 'results/remote' / snapshot.name / 'results/cook-12345/benchmark.csv').read_text() == 'synthetic workflow fixture only'
+    assert run('submit', 'bad;partition').returncode == 2
+    guard_env = dict(env)
+    guard_env.pop('SLURM_JOB_ID', None)
+    guard = subprocess.run(['bash', str(local / 'cook.sbatch')], env=guard_env,
+                           capture_output=True, text=True)
+    assert guard.returncode != 0 and 'Submit via sbatch' in guard.stderr
+print('COOK sync/snapshot/submit/fetch, path quoting, partition validation and allocation guard passed')
