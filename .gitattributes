@@ -1,0 +1,2 @@
+# Preserve historical evidence bytes, including original CSV CRLF endings.
+evidence/** -text

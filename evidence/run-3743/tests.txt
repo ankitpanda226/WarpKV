@@ -1,0 +1,20 @@
+Internal ctest changing into directory: /nfs/cook-home/ankitpanda/gpu-projects/WarpKV/runs/20261129T080157Z-2085581/build-gpu
+Test project /nfs/cook-home/ankitpanda/gpu-projects/WarpKV/runs/20261129T080157Z-2085581/build-gpu
+    Start 1: reference
+1/7 Test #1: reference ........................   Passed    0.00 sec
+    Start 2: remote_workflow
+2/7 Test #2: remote_workflow ..................   Passed    0.46 sec
+    Start 3: gpu_0
+3/7 Test #3: gpu_0 ............................   Passed    0.20 sec
+    Start 4: gpu_1
+4/7 Test #4: gpu_1 ............................   Passed    0.19 sec
+    Start 5: gpu_2
+5/7 Test #5: gpu_2 ............................   Passed    0.19 sec
+    Start 6: gpu_3
+6/7 Test #6: gpu_3 ............................   Passed    0.19 sec
+    Start 7: gpu_max_dim
+7/7 Test #7: gpu_max_dim ......................   Passed    0.19 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   1.44 sec

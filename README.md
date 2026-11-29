@@ -1,99 +1,89 @@
 # WarpKV
 
-Paged decode attention and Split-KV laboratory.
+CUDA C++ paged decode attention with online stable softmax and Split-KV reduction.
 
-## Implemented milestone
+**Status:** first GPU milestone validated on GTX 1080 Ti. A broader repeated
+benchmark sweep is implemented and tested locally; its GPU run is pending.
 
-- Single-query decode per head over a paged FP32 KV cache (page size 16).
-- One warp per head/split with online stable softmax and register accumulation.
-- A second kernel merges partial maximum, denominator and weighted value states.
-- Splits 1, 2, 4 and 8 checked against an independent CPU dense-softmax oracle.
-- Reversed physical page mapping, ragged dimensions and empty splits exercised.
+## Implemented
 
-Inputs: query [heads,dim], page table [heads,ceil(tokens/16)] and physical K/V
-[physical_pages,16,dim]. Each head has its own page table. Supported CLI limits:
-heads <=32, tokens <=8192, dim <=256. Decode attends all existing tokens;
-there is no prefill or arbitrary attention mask. The scratch allocation is
-heads × splits × (dim+2) FP32 values, with no full attention score matrix.
+- FP32 single-query decode over a paged KV cache, with page size 16.
+- One warp per head/split; stable online softmax without a full score matrix.
+- A second CUDA kernel merges partial maxima, denominators and weighted values.
+- Split counts 1,2,4,8, validated against an independent CPU dense-softmax oracle.
+- Reversed physical page mapping, ragged head dimensions and empty partitions.
+- Reproducible Q/K/V seeds, rotated timing order, scratch accounting and an
+  auditable repeated-trial runner.
 
-Adaptive dispatch, cache append/eviction, GQA, FP16, INT8/INT4 quantization,
-PyTorch bindings, Triton and prefill attention remain future work. Timings compare
-split choices, not a vendor attention baseline, and make no claim against vendor libraries.
+## Verified GPU result
 
-## Local checks (Mac or Linux, no CUDA required)
+For **8 heads, 513 tokens, dimension 64 on GTX 1080 Ti**, split-8 took
+**66.05 µs versus 448.77 µs for split-1 (6.79×)**. Timing includes decode plus
+merge, with three warmups and 20 CUDA-event iterations. All seven checks in the
+historical job passed, with maximum absolute error 4.29e-8 across split variants.
+
+This is one workload from one allocation, not a repeated-trial result or a
+comparison against PyTorch, FlashAttention or a vendor library.
+
+[Run report](docs/RUN_3743.md) · [Benchmark CSV](evidence/run-3743/benchmark.csv) ·
+[Evidence provenance](evidence/README.md)
+
+## Prepared broader evaluation
+
+The next Slurm run covers 16 workloads spanning 1–32 heads, 1–8192 tokens and
+head dimensions up to 256: 64 independent processes and 256 split measurements.
+Each process varies inputs, rotates split order and validates every candidate.
+Summaries record medians, quartiles, ranges, errors and scratch bytes.
+
+All three local test groups pass, including benchmark parser, aggregation,
+process-failure and timeout handling. The expanded 10-check GPU suite, memory
+checks and broader performance results are **pending**, so the first-run numbers
+above remain the only measured performance claim.
+[Evaluation protocol](docs/BENCHMARK_SUITE.md).
+
+## Build and run
+
+CPU-only checks (CMake ≥3.24, C++17, Python 3; rsync for workflow checks):
 
 ```bash
 bash scripts/test-local.sh
 ```
 
-When Python 3 and rsync are present, CTest also verifies the remote workflow
-with a local SSH/Slurm test double. It does not contact COOK.
-
-## GPU build (Linux NVIDIA host, inside an allocation on COOK)
+On a compatible NVIDIA GPU with CUDA:
 
 ```bash
-cmake -S . -B build-gpu -DENABLE_CUDA=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=native
+cmake -S . -B build-gpu -DENABLE_CUDA=ON -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_CUDA_ARCHITECTURES=native
 cmake --build build-gpu --parallel 4
 ctest --test-dir build-gpu --output-on-failure
-./build-gpu/warpkv 4 131 64
+./build-gpu/warpkv 8 513 64 --seed 3 --iterations 20 --order 1
 ```
 
-Compiler/toolkit compatibility is checked by CMake on the target host. Job 3743
-verified a GPU build with CUDA 12.6.85 and GNU C++ 11.5.0. The expanded benchmark
-build is pending. CUDA 12.6 cannot compile native Blackwell code; use a compatible
-newer toolkit for Blackwell, or select a supported T4/1080 Ti allocation.
+Input layouts: query `[heads,dim]`, page table `[heads,ceil(tokens/16)]`, and
+physical K/V `[physical_pages,16,dim]`. Each head has its own page table.
+Limits: heads ≤32, tokens ≤8192, dimension ≤256. Attention covers all existing
+tokens for the single query. Scratch uses `heads*splits*(dim+2)` FP32 values.
 
-## COOK remote execution
+## COOK workflow
+
+Edit `config/ssh_config` and `config/modules.sh` for your account/environment.
+The checked-in files document the development cluster; credentials are excluded.
+All GPU execution occurs in Slurm allocations from immutable source snapshots.
 
 ```bash
-bash scripts/cook.sh inspect
-# The supplied module names are configured in config/modules.sh.
 bash scripts/cook.sh submit gtx
 bash scripts/cook.sh status
 bash scripts/cook.sh fetch
 ```
 
-SSH uses config/ssh_config for cook.cs.umass.edu and ankitpanda@umass.edu.
-Run these scripts in your own Mac Terminal and enter your university password
-when SSH prompts. A submit may prompt multiple times (mkdir, upload, submission).
-Connect to the university VPN if required. The user selected a dedicated SSH key for convenience; see docs/SSH_KEY_LOGIN.md
-for one-time Terminal setup. You still control uploads and jobs. Password
-fallback remains available. No passwords or private keys belong in this repository.
-The scripts use the SSH config directly and do not change ~/.ssh/config.
+[Validation history](docs/STATUS.md) · [Environment](docs/COOK_ENVIRONMENT.md) ·
+[References](docs/REFERENCES.md).
 
-Project identity is stored in `config/project-name`, so scripts also work from
-timestamped source snapshots.
+## Next work
 
-`submit` syncs source without deleting remote files, creates an independent
-source snapshot under ~/gpu-projects/WarpKV/runs/, and queues a 15-minute
-single-node Slurm job. Pass a discovered partition name instead of gtx when
-needed. The batch file requests 1 GPU(s), four CPUs and 8 GiB RAM.
-Existing remote starter directories are preserved. Compilation, GPU inspection,
-tests and benchmarks execute inside the allocation. No CUDA_VISIBLE_DEVICES
-is set. Job IDs, source checksums, tool versions, topology, validation output,
-CSV and exit status are retained. A failed build/test stops the job.
+Run and audit the broader sweep before adaptive split selection. Cache
+append/eviction, GQA, FP16, INT8/INT4 quantization, PyTorch bindings, Triton and
+prefill attention are not implemented.
 
-`fetch` retrieves snapshots and results under results/remote/. Check exit-code.txt,
-tests.txt, benchmark.csv and Slurm accounting; COMPLETED alone is insufficient.
-
-## Status and references
-
-Job 3743 compiled on COOK, passed all seven tests and produced Split-KV timings.
-See docs/RUN_3743.md for the measured baseline and its limits.
-
-The next batch run adds a repeated 16-workload sweep over head counts 1/8/32,
-token counts up to 8192 and dimensions up to 256. It measures splits 1/2/4/8
-with varied Q/K/V seeds and rotated timing order: 64 processes and 256 samples.
-All three local test groups pass; the expanded GPU run is pending. See
-docs/BENCHMARK_SUITE.md for timing scope, scratch accounting and audit steps.
-
-See docs/STATUS.md for the actual validation performed, and docs/REFERENCES.md
-for the primary API documentation used. GPU measurements are generated only by
-successful runs; the measured run is documented with links to its preserved local artifacts.
-
-## Professor's COOK guides
-
-See docs/COOK_GUIDE_REVIEW.md for the reviewed cluster practices, source page
-references, resource-selection reasons and shell setup adjustments. User-operated SSH with optional key
-convenience remains the selected workflow. Native CUDA jobs use the verified compiler
-environment, with all computation inside Slurm and GPU visibility left intact.
+Related projects: [TensorForge](https://github.com/ankitpanda226/TensorForge) ·
+[CollectiveForge](https://github.com/ankitpanda226/CollectiveForge).

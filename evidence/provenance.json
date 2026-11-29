@@ -1,0 +1,23 @@
+[
+  {
+    "job": "3743",
+    "snapshot": "20261129T080157Z-2085581",
+    "source": "results/remote/20261129T080157Z-2085581/results/cook-3743/benchmark.csv",
+    "published": "evidence/run-3743/benchmark.csv",
+    "sha256": "c04e57c9e09dcad1586cb9635523a1cbaddba470fae6b16574ddf1b3c78d5792"
+  },
+  {
+    "job": "3743",
+    "snapshot": "20261129T080157Z-2085581",
+    "source": "results/remote/20261129T080157Z-2085581/results/cook-3743/tests.txt",
+    "published": "evidence/run-3743/tests.txt",
+    "sha256": "b72af90654635aa56ce9a43eab031627446cdb39d6e39a64caf87c0b8e42701f"
+  },
+  {
+    "job": "3743",
+    "snapshot": "20261129T080157Z-2085581",
+    "source": "results/remote/20261129T080157Z-2085581/results/cook-3743/exit-code.txt",
+    "published": "evidence/run-3743/exit-code.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+]

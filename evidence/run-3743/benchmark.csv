@@ -1,0 +1,5 @@
+kernel,heads,tokens,dim,splits,ms,max_abs_error
+paged_decode,8,513,64,1,0.448768,4.28408e-08
+paged_decode,8,513,64,2,0.226867,2.23517e-08
+paged_decode,8,513,64,4,0.118835,1.02445e-08
+paged_decode,8,513,64,8,0.066048,9.31323e-09
