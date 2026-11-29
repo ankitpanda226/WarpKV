@@ -2,13 +2,14 @@
 
 CUDA C++ paged decode attention with online stable softmax and Split-KV reduction.
 
-**Status:** GPU correctness, memory checks and a repeated 16-workload sweep
-validated on GTX 1080 Ti. A fixed token-based split selector is GPU-validated; framework integrations
-and broader dispatch research remain in progress.
+**Status:** MHA/GQA/MQA decode, memory checks, repeated benchmarks and a fixed
+split selector are GPU-validated on GTX 1080 Ti. Framework integrations and
+further kernel optimization remain in progress.
 
 ## Implemented
 
 - FP32 single-query decode over a paged KV cache, with page size 16.
+- Separate query/KV heads for MHA, grouped-query (GQA) and multi-query (MQA) attention.
 - One warp per head/split; stable online softmax without a full score matrix.
 - A second CUDA kernel merges partial maxima, denominators and weighted values.
 - Split counts 1,2,4,8, validated against an independent CPU dense-softmax oracle.
@@ -71,9 +72,11 @@ ctest --test-dir build-gpu --output-on-failure
 ./build-gpu/warpkv 8 513 64 --seed 3 --iterations 20 --order 1
 ```
 
-Input layouts: query `[heads,dim]`, page table `[heads,ceil(tokens/16)]`, and
-physical K/V `[physical_pages,16,dim]`. Each head has its own page table.
-Limits: heads ≤32, tokens ≤8192, dimension ≤256. Attention covers all existing
+Input layouts: query `[query_heads,dim]`, page table `[kv_heads,ceil(tokens/16)]`,
+and physical K/V `[physical_pages,16,dim]`. Contiguous groups of query heads
+share a KV head; default `kv_heads=query_heads` preserves MHA. `--kv-heads`
+must divide the query head count.
+Limits: query heads ≤32, tokens ≤8192, dimension ≤256. Attention covers all existing
 tokens for the single query. Scratch uses `heads*splits*(dim+2)` FP32 values.
 
 ## COOK workflow
@@ -108,12 +111,31 @@ all-candidate distributions, not separately timed auto-mode or CPU dispatch.
 [Selector rule](docs/SPLIT_SELECTION.md) ·
 [Summary CSV](evidence/run-3826/splitkv-heldout/summary.csv)
 
-## Next work
+## Grouped-query and multi-query attention
 
-Grouped-query and multi-query decode are implemented locally through
-`--kv-heads`, with CPU validation and KV-byte accounting. Their new CUDA build
-and repeated GPU sweep are pending; existing published results above cover
-the earlier MHA implementation. See [GQA design and validation plan](docs/GROUPED_QUERY_ATTENTION.md).
+Use `--kv-heads` to share a paged KV cache across query-head groups:
+
+```bash
+./build-gpu/warpkv 8 513 64 --kv-heads 2
+./build-gpu/warpkv 8 513 64 --kv-heads 1 --splits auto
+```
+
+Job 3837 passed **19/19 checks** and both memchecks. All **192 samples** across
+nine shared-KV layouts and three MHA controls were audited; maximum absolute
+error was **7.08e-8** against the independent CPU reference. The largest group
+used 32 query heads and one KV head: **72 KiB K+V payload versus a 2.25 MiB
+full-head payload formula (32× reduction)**. That ratio excludes queries, outputs,
+page tables, scratch and allocator overhead; it is not a latency speedup.
+
+Each query-head warp issues its own loads of shared KV data; there is no
+explicit grouped load reuse. MHA controls use independently generated layouts, so no matched-input
+GQA-over-MHA speedup is claimed. CSV schema 2 records KV heads and K+V bytes.
+
+[GQA design](docs/GROUPED_QUERY_ATTENTION.md) · [Validated report](docs/RUN_3837.md) ·
+[Summary CSV](evidence/run-3837/gqa-sweep/summary.csv) ·
+[Raw trial evidence](evidence/run-3837/gqa-sweep/raw)
+
+## Next work
 
 Broaden split-selection evaluation across GPUs and fresh shapes. Cache
 append/eviction, FP16, INT8/INT4 quantization, PyTorch bindings, Triton and

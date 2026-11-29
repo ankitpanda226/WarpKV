@@ -1,7 +1,7 @@
 # Grouped-query paged decode — initial implementation
 
 WarpKV now accepts separate query and KV head counts. This adds inference
-semantics and reduced KV allocation; the new CUDA paths still need GPU validation.
+semantics and reduced KV allocation; job 3837 validated the new CUDA paths.
 It does not implement model training, uptraining, quantization or framework bindings.
 
 The terminology follows [Ainslie et al., GQA (2023)](https://arxiv.org/abs/2305.13245):
@@ -51,7 +51,7 @@ intentionally rejects older headers rather than interpreting them as GQA data.
 
 ## Allocated validation plan
 
-The next ordinary GTX job runs 19 CTest checks: three CPU/tooling groups and
+Job 3837 ran 19 CTest checks: three CPU/tooling groups and
 sixteen GPU cases. Five added cases exercise GQA, MQA with empty splits, page
 boundaries, longer contexts and the existing auto selector. Compute Sanitizer
 memcheck covers 8 query / 2 KV heads with 17 tokens and dimension 33, and
@@ -83,5 +83,7 @@ No vendor attention baseline or end-to-end inference benchmark is included.
 ## Status
 
 CPU reference/options tests, expanded-cache equivalence, storage accounting,
-KV-aware aggregation and failure-evidence tests pass locally. New CUDA build,
-nineteen-check allocation, memory checks and measured GQA results are pending.
+KV-aware aggregation and failure-evidence tests pass locally. Job 3837 subsequently passed
+all 19 tests and both memory checks. Its 48 processes, 192 samples and 48
+summary rows were audited, including all KV byte counts. See RUN_3837.md for
+timing scope, storage comparisons and limitations.

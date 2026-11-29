@@ -1,0 +1,9 @@
+========= COMPUTE-SANITIZER
+device=NVIDIA GeForce GTX 1080 Ti compute=6.1
+seed=3 iterations=1 order=1 kv_heads=1
+kernel,heads,kv_heads,tokens,dim,splits,ms,max_abs_error,scratch_bytes,kv_cache_bytes
+paged_decode,8,1,1,256,1,0.281599998,0,8256,32768
+paged_decode,8,1,1,256,2,0.282624006,0,16512,32768
+paged_decode,8,1,1,256,4,0.285376012,0,33024,32768
+paged_decode,8,1,1,256,8,0.305151999,0,66048,32768
+========= ERROR SUMMARY: 0 errors

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/nfs/cook-home/ankitpanda/gpu-projects/WarpKV/runs/20261129T233257Z-2128626/build-gpu/warpkv",
+    "8",
+    "17",
+    "33",
+    "--seed",
+    "3001",
+    "--iterations",
+    "20",
+    "--order",
+    "1",
+    "--kv-heads",
+    "1"
+  ],
+  "returncode": 0
+}

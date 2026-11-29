@@ -1,0 +1,555 @@
+{
+  "schema_version": 2,
+  "status": "complete",
+  "start_utc": "2026-11-29T23:32:54.737902+00:00",
+  "completed_trials": 48,
+  "tasks": [
+    {
+      "shape": [
+        16,
+        513,
+        128
+      ],
+      "kv_heads": 4,
+      "trial": 3,
+      "seed": 3003,
+      "order": 3
+    },
+    {
+      "shape": [
+        8,
+        129,
+        64
+      ],
+      "kv_heads": 8,
+      "trial": 2,
+      "seed": 3002,
+      "order": 2
+    },
+    {
+      "shape": [
+        8,
+        17,
+        33
+      ],
+      "kv_heads": 2,
+      "trial": 1,
+      "seed": 3001,
+      "order": 1
+    },
+    {
+      "shape": [
+        32,
+        2048,
+        64
+      ],
+      "kv_heads": 8,
+      "trial": 1,
+      "seed": 3001,
+      "order": 1
+    },
+    {
+      "shape": [
+        8,
+        17,
+        33
+      ],
+      "kv_heads": 8,
+      "trial": 1,
+      "seed": 3001,
+      "order": 1
+    },
+    {
+      "shape": [
+        8,
+        8192,
+        256
+      ],
+      "kv_heads": 1,
+      "trial": 1,
+      "seed": 3001,
+      "order": 1
+    },
+    {
+      "shape": [
+        32,
+        129,
+        64
+      ],
+      "kv_heads": 1,
+      "trial": 2,
+      "seed": 3002,
+      "order": 2
+    },
+    {
+      "shape": [
+        8,
+        8192,
+        256
+      ],
+      "kv_heads": 1,
+      "trial": 4,
+      "seed": 3004,
+      "order": 4
+    },
+    {
+      "shape": [
+        8,
+        8192,
+        256
+      ],
+      "kv_heads": 1,
+      "trial": 3,
+      "seed": 3003,
+      "order": 3
+    },
+    {
+      "shape": [
+        32,
+        129,
+        64
+      ],
+      "kv_heads": 1,
+      "trial": 3,
+      "seed": 3003,
+      "order": 3
+    },
+    {
+      "shape": [
+        4,
+        65,
+        7
+      ],
+      "kv_heads": 2,
+      "trial": 3,
+      "seed": 3003,
+      "order": 3
+    },
+    {
+      "shape": [
+        32,
+        2048,
+        64
+      ],
+      "kv_heads": 8,
+      "trial": 2,
+      "seed": 3002,
+      "order": 2
+    },
+    {
+      "shape": [
+        8,
+        17,
+        33
+      ],
+      "kv_heads": 8,
+      "trial": 3,
+      "seed": 3003,
+      "order": 3
+    },
+    {
+      "shape": [
+        8,
+        17,
+        33
+      ],
+      "kv_heads": 2,
+      "trial": 4,
+      "seed": 3004,
+      "order": 4
+    },
+    {
+      "shape": [
+        32,
+        129,
+        64
+      ],
+      "kv_heads": 1,
+      "trial": 1,
+      "seed": 3001,
+      "order": 1
+    },
+    {
+      "shape": [
+        8,
+        129,
+        64
+      ],
+      "kv_heads": 2,
+      "trial": 2,
+      "seed": 3002,
+      "order": 2
+    },
+    {
+      "shape": [
+        8,
+        129,
+        64
+      ],
+      "kv_heads": 2,
+      "trial": 4,
+      "seed": 3004,
+      "order": 4
+    },
+    {
+      "shape": [
+        8,
+        17,
+        33
+      ],
+      "kv_heads": 1,
+      "trial": 3,
+      "seed": 3003,
+      "order": 3
+    },
+    {
+      "shape": [
+        8,
+        17,
+        33
+      ],
+      "kv_heads": 8,
+      "trial": 4,
+      "seed": 3004,
+      "order": 4
+    },
+    {
+      "shape": [
+        8,
+        8192,
+        256
+      ],
+      "kv_heads": 1,
+      "trial": 2,
+      "seed": 3002,
+      "order": 2
+    },
+    {
+      "shape": [
+        8,
+        129,
+        64
+      ],
+      "kv_heads": 2,
+      "trial": 3,
+      "seed": 3003,
+      "order": 3
+    },
+    {
+      "shape": [
+        4,
+        65,
+        7
+      ],
+      "kv_heads": 2,
+      "trial": 1,
+      "seed": 3001,
+      "order": 1
+    },
+    {
+      "shape": [
+        32,
+        2048,
+        64
+      ],
+      "kv_heads": 8,
+      "trial": 4,
+      "seed": 3004,
+      "order": 4
+    },
+    {
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "kv_heads": 1,
+      "trial": 1,
+      "seed": 3001,
+      "order": 1
+    },
+    {
+      "shape": [
+        16,
+        1,
+        256
+      ],
+      "kv_heads": 1,
+      "trial": 1,
+      "seed": 3001,
+      "order": 1
+    },
+    {
+      "shape": [
+        8,
+        17,
+        33
+      ],
+      "kv_heads": 1,
+      "trial": 2,
+      "seed": 3002,
+      "order": 2
+    },
+    {
+      "shape": [
+        8,
+        129,
+        64
+      ],
+      "kv_heads": 2,
+      "trial": 1,
+      "seed": 3001,
+      "order": 1
+    },
+    {
+      "shape": [
+        16,
+        1,
+        256
+      ],
+      "kv_heads": 1,
+      "trial": 2,
+      "seed": 3002,
+      "order": 2
+    },
+    {
+      "shape": [
+        16,
+        1,
+        256
+      ],
+      "kv_heads": 1,
+      "trial": 3,
+      "seed": 3003,
+      "order": 3
+    },
+    {
+      "shape": [
+        32,
+        129,
+        64
+      ],
+      "kv_heads": 1,
+      "trial": 4,
+      "seed": 3004,
+      "order": 4
+    },
+    {
+      "shape": [
+        8,
+        129,
+        64
+      ],
+      "kv_heads": 8,
+      "trial": 1,
+      "seed": 3001,
+      "order": 1
+    },
+    {
+      "shape": [
+        16,
+        513,
+        128
+      ],
+      "kv_heads": 4,
+      "trial": 1,
+      "seed": 3001,
+      "order": 1
+    },
+    {
+      "shape": [
+        8,
+        17,
+        33
+      ],
+      "kv_heads": 1,
+      "trial": 4,
+      "seed": 3004,
+      "order": 4
+    },
+    {
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "kv_heads": 1,
+      "trial": 4,
+      "seed": 3004,
+      "order": 4
+    },
+    {
+      "shape": [
+        8,
+        17,
+        33
+      ],
+      "kv_heads": 2,
+      "trial": 2,
+      "seed": 3002,
+      "order": 2
+    },
+    {
+      "shape": [
+        32,
+        2048,
+        64
+      ],
+      "kv_heads": 8,
+      "trial": 3,
+      "seed": 3003,
+      "order": 3
+    },
+    {
+      "shape": [
+        8,
+        17,
+        33
+      ],
+      "kv_heads": 8,
+      "trial": 2,
+      "seed": 3002,
+      "order": 2
+    },
+    {
+      "shape": [
+        4,
+        65,
+        7
+      ],
+      "kv_heads": 2,
+      "trial": 4,
+      "seed": 3004,
+      "order": 4
+    },
+    {
+      "shape": [
+        8,
+        17,
+        33
+      ],
+      "kv_heads": 1,
+      "trial": 1,
+      "seed": 3001,
+      "order": 1
+    },
+    {
+      "shape": [
+        4,
+        65,
+        7
+      ],
+      "kv_heads": 2,
+      "trial": 2,
+      "seed": 3002,
+      "order": 2
+    },
+    {
+      "shape": [
+        8,
+        129,
+        64
+      ],
+      "kv_heads": 8,
+      "trial": 4,
+      "seed": 3004,
+      "order": 4
+    },
+    {
+      "shape": [
+        16,
+        513,
+        128
+      ],
+      "kv_heads": 4,
+      "trial": 2,
+      "seed": 3002,
+      "order": 2
+    },
+    {
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "kv_heads": 1,
+      "trial": 3,
+      "seed": 3003,
+      "order": 3
+    },
+    {
+      "shape": [
+        8,
+        17,
+        33
+      ],
+      "kv_heads": 2,
+      "trial": 3,
+      "seed": 3003,
+      "order": 3
+    },
+    {
+      "shape": [
+        8,
+        129,
+        64
+      ],
+      "kv_heads": 8,
+      "trial": 3,
+      "seed": 3003,
+      "order": 3
+    },
+    {
+      "shape": [
+        16,
+        1,
+        256
+      ],
+      "kv_heads": 1,
+      "trial": 4,
+      "seed": 3004,
+      "order": 4
+    },
+    {
+      "shape": [
+        16,
+        513,
+        128
+      ],
+      "kv_heads": 4,
+      "trial": 4,
+      "seed": 3004,
+      "order": 4
+    },
+    {
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "kv_heads": 1,
+      "trial": 2,
+      "seed": 3002,
+      "order": 2
+    }
+  ],
+  "shape_profile": "gqa-v1",
+  "kv_layout": "FP32 K+V bytes include page padding, exclude query/page table/scratch; contiguous groups map query_head // (query_heads/kv_heads)",
+  "frozen_policy": "tokens-v1: split1 if tokens==1; split4 if 2<=tokens<=32; split8 otherwise",
+  "splits": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "iterations": 20,
+  "shuffle_seed": 20261129,
+  "executable": "/nfs/cook-home/ankitpanda/gpu-projects/WarpKV/runs/20261129T233257Z-2128626/build-gpu/warpkv",
+  "executable_sha256": "d0db4742f2892258bf2bcafadc356455e4599abb43f376878abde8d842755078",
+  "reference": "CPU double dot-product, dense stable softmax and weighted sum",
+  "validation_atol": 2e-05,
+  "validation_rtol": 0.002,
+  "timing": "CUDA events across decode plus merge; three warmups; allocation, input generation, transfer and CPU reference excluded",
+  "scope": "FP32 single-query paged decode, page size 16, reversed physical page map; all-split comparison, no vendor baseline or auto-mode timing distribution",
+  "end_utc": "2026-11-29T23:33:09.204206+00:00"
+}

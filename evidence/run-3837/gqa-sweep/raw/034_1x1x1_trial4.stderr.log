@@ -1,0 +1,2 @@
+device=NVIDIA GeForce GTX 1080 Ti compute=6.1
+seed=3004 iterations=20 order=4 kv_heads=1

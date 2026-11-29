@@ -1,0 +1,5 @@
+kernel,heads,kv_heads,tokens,dim,splits,ms,max_abs_error,scratch_bytes,kv_cache_bytes
+paged_decode,8,2,129,64,2,0.0479231998,2.23517418e-08,4224,147456
+paged_decode,8,2,129,64,4,0.027750399,1.49011612e-08,8448,147456
+paged_decode,8,2,129,64,8,0.0193536002,1.11758709e-08,16896,147456
+paged_decode,8,2,129,64,1,0.0906224027,4.47034836e-08,2112,147456

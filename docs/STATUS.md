@@ -1,5 +1,15 @@
 # Validation status — November 29, 2026
 
+## GQA/MQA verified — job 3837
+
+All 19 tests and both memchecks passed on GTX 1080 Ti. All 16 source hashes,
+48 process records, 192 unique samples and 48 recomputed summaries matched.
+Nine shared-KV workloads and three MHA controls passed, with maximum absolute
+error 7.07805157e-8. Requested K/V payload reduction reached 32× versus the
+full-head allocation formula; this is not total-memory or latency reduction.
+See RUN_3837.md for storage/timing evidence and limits. The prototype now
+supports MHA, GQA and MQA; no explicit cross-query-warp reuse is implemented.
+
 ## GQA/MQA implementation prepared
 
 Separate query/KV heads are implemented with `--kv-heads`; the default remains
