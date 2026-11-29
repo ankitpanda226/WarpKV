@@ -18,5 +18,12 @@ int main(){try{
     Cache same(2,17,7,11),different(2,17,7,99),again(2,17,7,99);
     require(same.k!=different.k&&same.v!=different.v,"seed did not change cache");
     require(different.k==again.k&&different.v==again.v,"seed was not reproducible");
+    require(requested_splits(parse_options({}))==0,"default comparison mode");
+    require(select_splits(1)==1 && select_splits(2)==4 && select_splits(32)==4 && select_splits(33)==8 && select_splits(8192)==8,"split selection boundaries");
+    require(requested_splits(parse_options({"1","32","7","--splits","auto"}))==4,"automatic split options");
+    for(int splits:{1,2,4,8})require(requested_splits(parse_options({"--splits",std::to_string(splits)}))==splits,"explicit split options");
+    for(const auto& mode:{"0","3","16","bad"}){
+        bool rejected=false;try{parse_options({"--splits",mode});}catch(const std::exception&){rejected=true;}require(rejected,"invalid split mode accepted");
+    }
     std::cout<<"WarpKV reference tests passed\n";
 }catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}}

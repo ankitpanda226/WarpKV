@@ -16,6 +16,11 @@ SHAPES=((1,1,1),(1,17,7),(1,129,32),(1,513,64),
         (1,2048,128),(1,8192,256),(8,17,33),(8,129,64),
         (8,513,64),(8,2048,128),(8,8192,64),(32,17,256),
         (32,129,64),(32,513,128),(32,2048,64),(32,8192,128))
+# Frozen before evaluating tokens-v1. No exact workload overlaps with SHAPES.
+HELDOUT_SHAPES=((2,1,17),(1,2,16),(4,7,31),(8,15,64),
+                (2,16,33),(4,18,128),(16,31,64),(8,32,129),
+                (4,33,64),(16,63,128),(2,64,256),(8,65,96),
+                (16,127,64),(4,255,128),(16,1024,32),(2,4097,128))
 SPLITS=(1,2,4,8)
 HEADER=('kernel','heads','tokens','dim','splits','ms','max_abs_error','scratch_bytes')
 FIELDS=('trial','seed','iterations','order')+HEADER
@@ -78,12 +83,14 @@ def run_suite(executable,destination,trials=4,iterations=20,shapes=SHAPES,timeou
     tasks=[dict(shape=list(shape),trial=trial,seed=3000+trial,order=(trial-1)%4+1) for shape in shapes for trial in range(1,trials+1)]
     random.Random(20261129).shuffle(tasks)
     manifest=dict(schema_version=1,status='running',start_utc=now(),completed_trials=0,tasks=tasks,
+        shape_profile='heldout-v1' if tuple(shapes)==HELDOUT_SHAPES else 'training-or-custom',
+        frozen_policy='tokens-v1: split1 if tokens==1; split4 if 2<=tokens<=32; split8 otherwise',
         splits=SPLITS,iterations=iterations,shuffle_seed=20261129,
         executable=str(executable),executable_sha256=hashlib.sha256(executable.read_bytes()).hexdigest(),
         reference='CPU double dot-product, dense stable softmax and weighted sum',
         validation_atol=2e-5,validation_rtol=2e-3,
         timing='CUDA events across decode plus merge; three warmups; allocation, input generation, transfer and CPU reference excluded',
-        scope='FP32 single-query paged decode, page size 16, reversed physical page map; no vendor baseline or adaptive selection')
+        scope='FP32 single-query paged decode, page size 16, reversed physical page map; all-split comparison, no vendor baseline or auto-mode timing distribution')
     save_json(destination/'manifest.json',manifest);samples=[]
     try:
         with (destination/'trials.csv').open('w',newline='') as stream:
@@ -121,6 +128,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--executable',required=True,type=Path);parser.add_argument('--output',required=True,type=Path)
     parser.add_argument('--trials',type=int,default=4);parser.add_argument('--iterations',type=int,default=20)
-    args=parser.parse_args();run_suite(args.executable,args.output,args.trials,args.iterations)
+    parser.add_argument('--profile',choices=('training','heldout'),default='training')
+    args=parser.parse_args();run_suite(args.executable,args.output,args.trials,args.iterations,
+                                      shapes=HELDOUT_SHAPES if args.profile=='heldout' else SHAPES)
 
 if __name__=='__main__':main()

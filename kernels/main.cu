@@ -35,6 +35,8 @@ __global__ void finish(const float* partial,float* out,int dim,int splits){
 }
 int main(int argc,char** argv){try{
     const auto options=parse_options(std::vector<std::string>(argv+1,argv+argc));
+    const int selected=requested_splits(options);
+    if(options.splits=="auto")std::cerr<<"split_policy=tokens-v1 selected_splits="<<selected<<"\n";
     int h=options.heads,t=options.tokens,d=options.dim;
     print_device();Cache cache(h,t,d,options.seed+8);auto q=random_values(std::size_t(h)*d,options.seed);auto ref=attention_reference(q,cache);
     std::cerr<<"seed="<<options.seed<<" iterations="<<options.iterations<<" order="<<options.order<<"\n";
@@ -45,6 +47,7 @@ int main(int argc,char** argv){try{
     const int choices[]={1,2,4,8};
     for(int position=0;position<4;++position){
         int splits=choices[(position+options.order-1)%4];
+        if(selected && splits!=selected)continue;
         DeviceBuffer<float> partial(std::size_t(h)*splits*(d+2));
         auto launch=[&]{decode<<<dim3(h,splits),32>>>(dq.data,dk.data,dv.data,table.data,partial.data,t,d,cache.pages,splits);
                        finish<<<h,32>>>(partial.data,out.data,d,splits);};

@@ -2,7 +2,18 @@
 #include "common.hpp"
 struct BenchmarkOptions {
     int heads=8,tokens=513,dim=64,seed=3,iterations=20,order=1;
+    std::string splits="all";
 };
+// tokens-v1, frozen from job 3797 before fresh-shape evaluation.
+inline int select_splits(int tokens){
+    require(tokens>=1 && tokens<=8192,"invalid token count for split selection");
+    return tokens==1?1:(tokens<=32?4:8);
+}
+inline int requested_splits(const BenchmarkOptions& options){
+    if(options.splits=="all")return 0;
+    if(options.splits=="auto")return select_splits(options.tokens);
+    return positive(options.splits.c_str(),8);
+}
 inline BenchmarkOptions parse_options(const std::vector<std::string>& args){
     BenchmarkOptions o;std::size_t i=0;
     if(!args.empty() && args[0].rfind("--",0)!=0){
@@ -18,6 +29,9 @@ inline BenchmarkOptions parse_options(const std::vector<std::string>& args){
         if(flag=="--seed")o.seed=positive(args[i].c_str(),1000000);
         else if(flag=="--iterations")o.iterations=positive(args[i].c_str(),10000);
         else if(flag=="--order")o.order=positive(args[i].c_str(),4);
+        else if(flag=="--splits"){
+            o.splits=args[i];require(o.splits=="all"||o.splits=="auto"||o.splits=="1"||o.splits=="2"||o.splits=="4"||o.splits=="8","invalid split mode");
+        }
         else throw std::runtime_error("unknown option "+flag);
         ++i;
     }

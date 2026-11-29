@@ -9,6 +9,12 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import benchmark_suite as suite
 
 class SuiteTests(unittest.TestCase):
+    def test_fresh_shapes(self):
+        self.assertEqual(len(suite.HELDOUT_SHAPES),16)
+        self.assertEqual(len(set(suite.HELDOUT_SHAPES)),16)
+        self.assertFalse(set(suite.SHAPES)&set(suite.HELDOUT_SHAPES))
+        for shape in suite.HELDOUT_SHAPES:
+            self.assertTrue(all(1<=n<=limit for n,limit in zip(shape,(32,8192,256))))
     def executable(self,root,fail=False,hang=False):
         p=root/'fake-warpkv'
         p.write_text('''#!/usr/bin/env python3

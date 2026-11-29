@@ -1,5 +1,13 @@
 # Validation status — November 29, 2026
 
+## Token-based split selection prepared
+
+An optional `--splits auto` now uses frozen tokens-v1; numeric split overrides
+are also available. Default all-candidate comparison is preserved. The next
+batch job evaluates 16 fresh workloads and runs 14 tests, including all auto
+branches. GPU compilation and selector performance remain pending. Local CPU
+and runner checks pass. See SPLIT_SELECTION.md for the rule and evaluation scope.
+
 ## Repeated Split-KV sweep verified — job 3797
 
 The expanded build passed all 10 tests on GTX 1080 Ti; both memchecks reported

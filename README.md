@@ -40,7 +40,8 @@ On GTX 1080 Ti, split-8 provided a **4.32× geometric-mean speedup over split-1*
 across the 16 workloads, with a maximum of 7.95×. It had the lowest median on
 12/16 workloads; split-4 won the three 17-token cases, while splits 1/2 tied
 on the single-token case. Split-8 slowed that single-token case by 16% versus
-the best median. No adaptive selector is implemented yet.
+the best median. These fixed-candidate measurements do not evaluate the new
+experimental selector described below.
 
 Largest observed absolute error against the CPU reference was 6.62e-8. Each
 process measures decode plus merge after three warmups, with 20 CUDA-event
@@ -91,6 +92,12 @@ bash scripts/cook.sh fetch
 [References](docs/REFERENCES.md).
 
 ## Next work
+
+An optional `--splits auto` mode with a fixed token-count rule is implemented
+locally; its GPU validation and fresh-shape performance evaluation are pending.
+The next batch evaluates 16 disjoint shapes. The published job 3797 results
+above assess fixed split candidates and do not validate this selector. See
+[selection experiment](docs/SPLIT_SELECTION.md).
 
 Investigate adaptive split selection with frozen rules and fresh-shape evaluation. Cache
 append/eviction, GQA, FP16, INT8/INT4 quantization, PyTorch bindings, Triton and

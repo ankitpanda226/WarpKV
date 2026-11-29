@@ -48,5 +48,5 @@ else
   echo 'compute-sanitizer unavailable; memory checks not run' > "$RUN/sanitizer-status.txt"
 fi
 srun --ntasks=1 python3 scripts/benchmark_suite.py --executable ./build-gpu/warpkv \
-  --output "$RUN/splitkv-sweep" --trials 4 --iterations 20 2>&1 | tee "$RUN/sweep-progress.txt"
+  --output "$RUN/splitkv-heldout" --profile heldout --trials 4 --iterations 20 2>&1 | tee "$RUN/sweep-progress.txt"
 date -u +%FT%TZ > "$RUN/end-utc.txt"
