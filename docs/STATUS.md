@@ -23,16 +23,19 @@ code locally, upload a source snapshot, submit via Slurm, download results,
 and analyze locally. No SSH key is required. The assistant does not authenticate
 to COOK or receive passwords.
 
-## Pending on COOK
+## Verified on COOK — job 3743
 
-The local session has no CUDA compiler or NVIDIA GPU. GPU source has been
-written and reviewed but has not been compiled, correctness-tested or timed.
-Loading the listed modules and compiler compatibility still require the first
-allocated smoke job. No actual jobs have been submitted from these repositories.
+The CUDA executable built with CUDA compiler 12.6.85 and GNU C++ 11.5.0.
+All seven CTest checks passed, including five GPU correctness cases. The final
+8-head, 513-token, dimension-64 benchmark completed with exit status 0 on a
+GTX 1080 Ti (compute capability 6.1). Source-manifest hashes matched local
+kernel/build/script sources. See RUN_3743.md for timings and limitations.
 
-Only mark GPU correctness and performance verified after inspecting job exit
-status, test output and benchmark CSV. Advanced roadmap features listed in the
-README remain unimplemented.
+## Remaining work
+
+Expand shapes and repeat independent timing trials before adaptive split
+selection. Add a fair external library comparison separately. Advanced roadmap
+features listed in the README remain unimplemented.
 
 ## Snapshot workflow correction — November 29, 2026
 

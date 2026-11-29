@@ -77,6 +77,9 @@ tests.txt, benchmark.csv and Slurm accounting; COMPLETED alone is insufficient.
 
 ## Status and references
 
+Job 3743 compiled on COOK, passed all seven tests and produced Split-KV timings.
+See docs/RUN_3743.md for the measured baseline and its limits.
+
 See docs/STATUS.md for the actual validation performed, and docs/REFERENCES.md
 for the primary API documentation used. GPU measurements are generated only by
-successful runs; no benchmark results are bundled as evidence of performance.
+successful runs; the measured run is documented with links to its preserved local artifacts.
