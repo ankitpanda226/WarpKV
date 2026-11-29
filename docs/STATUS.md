@@ -1,5 +1,15 @@
 # Validation status — November 29, 2026
 
+## Frozen split selector verified — job 3826
+
+All 14 tests and both memchecks passed on GTX 1080 Ti. All 16 source hashes,
+64 processes, 256 unique samples and 64 recomputed summaries matched. Tokens-v1
+chose the lowest median on 13/16 fresh workloads; its geometric-mean latency
+gap to the best measured split was 1.010861×. Selected candidates gave 2.66273×
+speedup over split-1 and 1.052165× over split-8 by geometric mean. Max absolute
+error was 6.70552254e-8. See RUN_3826.md for misses, timing spread and scope.
+The rule remains unchanged; further selection changes require new fresh data.
+
 ## Token-based split selection prepared
 
 An optional `--splits auto` now uses frozen tokens-v1; numeric split overrides

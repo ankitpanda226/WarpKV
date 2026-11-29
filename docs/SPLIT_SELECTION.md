@@ -32,9 +32,9 @@ Both device kernel implementations are unchanged.
 
 ## Fresh evaluation
 
-The next ordinary Slurm job runs 14 CTest checks, including the three auto
-branches and an explicit split choice. Existing memchecks remain enabled. The
-benchmark then runs all four candidates on 16 new `(heads,tokens,dimension)`
+Job 3826 ran 14 CTest checks, including the three auto branches and an explicit
+split choice. Existing memchecks remained enabled. The benchmark ran all four
+candidates on 16 new `(heads,tokens,dimension)`
 workloads, with four process trials each, balanced starting orders and varied
 inputs: 64 processes, 256 samples and 64 summary rows.
 
@@ -58,6 +58,8 @@ separate auto-mode timing distribution, CPU selection overhead, or end-to-end
 inference latency. Keep v1 frozen if these results motivate a new rule, and use
 another fresh set to assess that rule. There is no vendor-library comparison.
 
-Status: local CPU option/boundary checks, benchmark tests and mocked workflow
-pass. New CUDA compilation, four new GPU paths and fresh performance results
-are pending. No performance benefit is claimed for tokens-v1 yet.
+Status: job 3826 compiled and passed all 14 tests, including the four new GPU
+paths. Both memchecks passed. The audited fresh profile completed 64 processes
+and 256 samples; the rule chose the lowest median on 13/16 workloads, with a
+1.09% geometric-mean latency gap to the best measured choices. See RUN_3826.md
+for misses and limits. This fresh set is now consumed; tokens-v1 stays frozen.

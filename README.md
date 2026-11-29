@@ -3,8 +3,8 @@
 CUDA C++ paged decode attention with online stable softmax and Split-KV reduction.
 
 **Status:** GPU correctness, memory checks and a repeated 16-workload sweep
-validated on GTX 1080 Ti. Adaptive selection and framework integrations remain
-in progress.
+validated on GTX 1080 Ti. A fixed token-based split selector is GPU-validated; framework integrations
+and broader dispatch research remain in progress.
 
 ## Implemented
 
@@ -91,15 +91,26 @@ bash scripts/cook.sh fetch
 [Validation history](docs/STATUS.md) · [Environment](docs/COOK_ENVIRONMENT.md) ·
 [References](docs/REFERENCES.md).
 
+## Optional split selector
+
+Use `--splits auto` for the frozen tokens-v1 rule: one split for one token,
+four splits for 2–32 tokens, and eight for larger counts. `--splits 1|2|4|8`
+chooses explicitly; omitting the flag still compares all four candidates.
+
+Job 3826 passed **14/14 checks** and both memchecks. The rule chose the
+lowest-median split on **13/16 fresh workloads** (64 processes / 256 samples).
+Selected candidates were 2.66× faster than split-1 and 1.052× faster than always
+split-8 by geometric mean, with a 1.09% latency gap to the best measured choices.
+The three misses cost 1.08–8.55%; recorded trial ranges overlap. These ratios use
+all-candidate distributions, not separately timed auto-mode or CPU dispatch.
+
+[Fresh evaluation report](docs/RUN_3826.md) ·
+[Selector rule](docs/SPLIT_SELECTION.md) ·
+[Summary CSV](evidence/run-3826/splitkv-heldout/summary.csv)
+
 ## Next work
 
-An optional `--splits auto` mode with a fixed token-count rule is implemented
-locally; its GPU validation and fresh-shape performance evaluation are pending.
-The next batch evaluates 16 disjoint shapes. The published job 3797 results
-above assess fixed split candidates and do not validate this selector. See
-[selection experiment](docs/SPLIT_SELECTION.md).
-
-Investigate adaptive split selection with frozen rules and fresh-shape evaluation. Cache
+Broaden split-selection evaluation across GPUs and fresh shapes. Cache
 append/eviction, GQA, FP16, INT8/INT4 quantization, PyTorch bindings, Triton and
 prefill attention are not implemented.
 
