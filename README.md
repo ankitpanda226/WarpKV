@@ -60,6 +60,9 @@ Connect to the university VPN if required. SSH keys are optional and are not
 required for the selected password-login workflow. No passwords or private keys belong in this repository.
 The scripts use the SSH config directly and do not change ~/.ssh/config.
 
+Project identity is stored in `config/project-name`, so scripts also work from
+timestamped source snapshots.
+
 `submit` syncs source without deleting remote files, creates an independent
 source snapshot under ~/gpu-projects/WarpKV/runs/, and queues a 15-minute
 single-node Slurm job. Pass a discovered partition name instead of gtx when

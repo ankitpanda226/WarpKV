@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-PROJECT=$(basename "$ROOT")
-case "$PROJECT" in TensorForge|WarpKV|CollectiveForge) ;; *) echo 'Unexpected project directory' >&2; exit 2;; esac
+# A queued job runs from a timestamped snapshot, not the local repo directory.
+PROJECT=$(cat "$ROOT/config/project-name")
+case "$PROJECT" in TensorForge|WarpKV|CollectiveForge) ;; *) echo 'Invalid project identity' >&2; exit 2;; esac
 REMOTE="gpu-projects/$PROJECT"
 SSH=(ssh -F "$ROOT/config/ssh_config" cook-gpu)
 # rsync parses quotes in -e itself; shell-style backslash escaping is not

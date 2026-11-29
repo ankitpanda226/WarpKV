@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 
 repository = Path(__file__).resolve().parents[1]
+project_name = (repository / 'config/project-name').read_text().strip()
 with tempfile.TemporaryDirectory(prefix='cook-workflow-') as tmp:
     root = Path(tmp)
     remote = root / 'remote'
@@ -32,9 +33,10 @@ printf 'Submitted batch job 12345\\n'
     sbatch.chmod(0o755)
     env = dict(os.environ, PATH=str(binaries) + ':' + os.environ['PATH'],
                MOCK_COOK_HOME=str(remote))
-    local = root / 'path with spaces' / repository.name
+    # Match the renamed source directory used by actual Slurm submissions.
+    local = root / 'path with spaces' / '20261129T075043Z-2084787'
     shutil.copytree(repository, local,
-                    ignore=shutil.ignore_patterns('.git', 'build*', 'results', '__pycache__'))
+                    ignore=shutil.ignore_patterns('.git', 'build*', 'results', 'runs', '__pycache__'))
     script = local / 'scripts/cook.sh'
     def run(*args):
         return subprocess.run(['bash', str(script), *args], env=env,
@@ -42,7 +44,7 @@ printf 'Submitted batch job 12345\\n'
     submitted = run('submit', 'gtx')
     if submitted.returncode:
         raise RuntimeError(submitted.stdout + submitted.stderr)
-    project = remote / 'gpu-projects' / repository.name
+    project = remote / 'gpu-projects' / project_name
     snapshots = list((project / 'runs').iterdir())
     assert len(snapshots) == 1
     snapshot = snapshots[0]

@@ -33,3 +33,11 @@ allocated smoke job. No actual jobs have been submitted from these repositories.
 Only mark GPU correctness and performance verified after inspecting job exit
 status, test output and benchmark CSV. Advanced roadmap features listed in the
 README remain unimplemented.
+
+## Snapshot workflow correction — November 29, 2026
+
+The first TensorForge COOK run exposed a basename assumption in the workflow
+test: remote snapshots have timestamped directory names. Project identity now
+comes from config/project-name instead. Each project's workflow regression
+fixture executes from a timestamped folder with spaces in its parent path.
+The correction is shared across all three projects.
