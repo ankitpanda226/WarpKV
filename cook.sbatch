@@ -9,15 +9,20 @@
 #SBATCH --output=%x-%j.out
 
 set -eo pipefail
+# Keep profile/Lmod initialization compatible with the professor guide.
+set +u
 : "${SLURM_JOB_ID:?Submit via sbatch; no workloads on the login node}"
 . /etc/profile
-set -u
 cd "${SLURM_SUBMIT_DIR:?}"
 RUN="$PWD/results/cook-$SLURM_JOB_ID"
 mkdir -p "$RUN"
 exec > >(tee "$RUN/run.log") 2>&1
 trap 'rc=$?; printf "%s\n" "$rc" > "$RUN/exit-code.txt"' EXIT
 source config/modules.sh
+set -u
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
+export OPENBLAS_NUM_THREADS="$OMP_NUM_THREADS"
+export MKL_NUM_THREADS="$OMP_NUM_THREADS"
 command -v nvcc >/dev/null || { echo 'nvcc missing: configure config/modules.sh with verified COOK module names'; exit 1; }
 date -u +%FT%TZ > "$RUN/start-utc.txt"
 module list > "$RUN/modules.txt" 2>&1 || true

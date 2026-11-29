@@ -83,3 +83,10 @@ See docs/RUN_3743.md for the measured baseline and its limits.
 See docs/STATUS.md for the actual validation performed, and docs/REFERENCES.md
 for the primary API documentation used. GPU measurements are generated only by
 successful runs; the measured run is documented with links to its preserved local artifacts.
+
+## Professor's COOK guides
+
+See docs/COOK_GUIDE_REVIEW.md for the reviewed cluster practices, source page
+references, resource-selection reasons and shell setup adjustments. Password
+login remains the selected workflow. Native CUDA jobs use the verified compiler
+environment, with all computation inside Slurm and GPU visibility left intact.

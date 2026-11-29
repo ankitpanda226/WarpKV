@@ -44,3 +44,12 @@ test: remote snapshots have timestamped directory names. Project identity now
 comes from config/project-name instead. Each project's workflow regression
 fixture executes from a timestamped folder with spaces in its parent path.
 The correction is shared across all three projects.
+
+## Professor-guide review — November 29, 2026
+
+Read both supplied COOK guides and reviewed execution, resource usage, GPU
+visibility, storage, authentication and module setup. See COOK_GUIDE_REVIEW.md
+for page references and differences. Batch scripts now keep nounset disabled
+through profile/module setup and bound CPU-library threads to the allocation.
+These shell edits are locally checked; execution on COOK remains pending the
+next actual workload, with no extra GPU job requested solely for this review.
