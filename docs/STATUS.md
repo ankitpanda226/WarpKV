@@ -53,3 +53,11 @@ for page references and differences. Batch scripts now keep nounset disabled
 through profile/module setup and bound CPU-library threads to the allocation.
 These shell edits are locally checked; execution on COOK remains pending the
 next actual workload, with no extra GPU job requested solely for this review.
+
+## SSH convenience configuration
+
+User chose a dedicated SSH key while keeping user-operated uploads/jobs. The
+project config now references ~/.ssh/id_ed25519_cook with macOS agent/keychain
+support. Both key files were absent at inspection; creation, public-key upload
+and authentication remain pending the user's Terminal steps. No encryption
+settings or warning suppression changed. See SSH_KEY_LOGIN.md.

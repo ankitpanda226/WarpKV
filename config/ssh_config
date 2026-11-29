@@ -1,6 +1,11 @@
 Host cook-gpu
     HostName cook.cs.umass.edu
     User ankitpanda@umass.edu
+    IdentityFile ~/.ssh/id_ed25519_cook
+    IdentitiesOnly yes
+    AddKeysToAgent yes
+    IgnoreUnknown UseKeychain
+    UseKeychain yes
     ConnectTimeout 15
     ServerAliveInterval 30
     ServerAliveCountMax 3

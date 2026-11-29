@@ -56,8 +56,9 @@ bash scripts/cook.sh fetch
 SSH uses config/ssh_config for cook.cs.umass.edu and ankitpanda@umass.edu.
 Run these scripts in your own Mac Terminal and enter your university password
 when SSH prompts. A submit may prompt multiple times (mkdir, upload, submission).
-Connect to the university VPN if required. SSH keys are optional and are not
-required for the selected password-login workflow. No passwords or private keys belong in this repository.
+Connect to the university VPN if required. The user selected a dedicated SSH key for convenience; see docs/SSH_KEY_LOGIN.md
+for one-time Terminal setup. You still control uploads and jobs. Password
+fallback remains available. No passwords or private keys belong in this repository.
 The scripts use the SSH config directly and do not change ~/.ssh/config.
 
 Project identity is stored in `config/project-name`, so scripts also work from
@@ -87,6 +88,6 @@ successful runs; the measured run is documented with links to its preserved loca
 ## Professor's COOK guides
 
 See docs/COOK_GUIDE_REVIEW.md for the reviewed cluster practices, source page
-references, resource-selection reasons and shell setup adjustments. Password
-login remains the selected workflow. Native CUDA jobs use the verified compiler
+references, resource-selection reasons and shell setup adjustments. User-operated SSH with optional key
+convenience remains the selected workflow. Native CUDA jobs use the verified compiler
 environment, with all computation inside Slurm and GPU visibility left intact.
