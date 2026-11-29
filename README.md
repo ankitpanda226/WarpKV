@@ -18,7 +18,7 @@ heads × splits × (dim+2) FP32 values, with no full attention score matrix.
 
 Adaptive dispatch, cache append/eviction, GQA, FP16, INT8/INT4 quantization,
 PyTorch bindings, Triton and prefill attention remain future work. Timings compare
-split choices, not a vendor attention baseline, and make no speedup claim.
+split choices, not a vendor attention baseline, and make no claim against vendor libraries.
 
 ## Local checks (Mac or Linux, no CUDA required)
 
@@ -38,9 +38,9 @@ ctest --test-dir build-gpu --output-on-failure
 ./build-gpu/warpkv 4 131 64
 ```
 
-Compiler/toolkit compatibility is checked by CMake on the target host. User-supplied
-COOK output confirms the CUDA 12.6.3 and CMake 3.31.10 module names; the host
-compiler and actual GPU build remain unverified. CUDA 12.6 cannot compile native Blackwell code; use a compatible
+Compiler/toolkit compatibility is checked by CMake on the target host. Job 3743
+verified a GPU build with CUDA 12.6.85 and GNU C++ 11.5.0. The expanded benchmark
+build is pending. CUDA 12.6 cannot compile native Blackwell code; use a compatible
 newer toolkit for Blackwell, or select a supported T4/1080 Ti allocation.
 
 ## COOK remote execution
@@ -80,6 +80,12 @@ tests.txt, benchmark.csv and Slurm accounting; COMPLETED alone is insufficient.
 
 Job 3743 compiled on COOK, passed all seven tests and produced Split-KV timings.
 See docs/RUN_3743.md for the measured baseline and its limits.
+
+The next batch run adds a repeated 16-workload sweep over head counts 1/8/32,
+token counts up to 8192 and dimensions up to 256. It measures splits 1/2/4/8
+with varied Q/K/V seeds and rotated timing order: 64 processes and 256 samples.
+All three local test groups pass; the expanded GPU run is pending. See
+docs/BENCHMARK_SUITE.md for timing scope, scratch accounting and audit steps.
 
 See docs/STATUS.md for the actual validation performed, and docs/REFERENCES.md
 for the primary API documentation used. GPU measurements are generated only by

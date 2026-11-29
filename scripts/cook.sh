@@ -16,7 +16,7 @@ case "$ACTION" in
     ;;
   sync)
     "${SSH[@]}" "mkdir -p $REMOTE"
-    rsync -az -e "$RSH" --exclude='.git/' --exclude='build*/' --exclude='results/' --exclude='runs/' \
+    rsync -az -e "$RSH" --exclude='.git/' --exclude='build*/' --exclude='results/' --exclude='runs/' --exclude='__pycache__/' --exclude='*.pyc' \
       "$ROOT/" "cook-gpu:$REMOTE/"
     ;;
   submit)
@@ -30,7 +30,7 @@ project=$1
 partition=$2
 run="$project/runs/$(date -u +%Y%m%dT%H%M%SZ)-$$"
 mkdir -p "$run"
-tar -C "$project" --exclude='./runs' --exclude='./results' --exclude='./build*' -cf - . | tar -C "$run" -xf -
+tar -C "$project" --exclude='./runs' --exclude='./results' --exclude='./build*' --exclude='__pycache__' --exclude='*.pyc' -cf - . | tar -C "$run" -xf -
 cd "$run"
 echo "Source snapshot: $PWD"
 sbatch --partition="$partition" cook.sbatch

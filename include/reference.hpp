@@ -5,13 +5,13 @@ struct Cache {
     int heads,tokens,dim,pages;
     std::vector<int> table;
     std::vector<float> k,v;
-    Cache(int h,int t,int d):heads(h),tokens(t),dim(d),pages((t+page_size-1)/page_size) {
+    Cache(int h,int t,int d,unsigned seed=11):heads(h),tokens(t),dim(d),pages((t+page_size-1)/page_size) {
         require(h>0&&t>0&&d>0,"invalid cache dimensions");
         table.resize(h*pages);
         // Reverse physical order to exercise non-contiguous logical paging.
         for(int i=0;i<h*pages;++i)table[i]=h*pages-1-i;
-        k=random_values(std::size_t(h)*pages*page_size*d,11);
-        v=random_values(k.size(),12);
+        k=random_values(std::size_t(h)*pages*page_size*d,seed);
+        v=random_values(k.size(),seed+1);
     }
     std::size_t offset(int h,int token) const {
         return (std::size_t(table[h*pages+token/page_size])*page_size+token%page_size)*dim;

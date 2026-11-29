@@ -1,6 +1,8 @@
 #include "gpu.cuh"
 #include <math_constants.h>
 #include "reference.hpp"
+#include "benchmark_options.hpp"
+#include <iomanip>
 __device__ float warp_sum(float x){for(int delta=16;delta;delta/=2)x+=__shfl_down_sync(0xffffffff,x,delta);return __shfl_sync(0xffffffff,x,0);}
 // One warp per (head, split). Each lane owns up to eight output dimensions.
 // No scores/probabilities are materialized; softmax is updated online.
@@ -32,18 +34,23 @@ __global__ void finish(const float* partial,float* out,int dim,int splits){
     for(int slot=0;slot<8;++slot){int d=lane+slot*32;if(d<dim)out[head*dim+d]=accum[slot]/denom;}
 }
 int main(int argc,char** argv){try{
-    require(argc==1||argc==4,"usage: warpkv [HEADS TOKENS DIM]");
-    int h=argc==4?positive(argv[1],32):8,t=argc==4?positive(argv[2],8192):513,d=argc==4?positive(argv[3],256):64;
-    print_device();Cache cache(h,t,d);auto q=random_values(std::size_t(h)*d,3);auto ref=attention_reference(q,cache);
+    const auto options=parse_options(std::vector<std::string>(argv+1,argv+argc));
+    int h=options.heads,t=options.tokens,d=options.dim;
+    print_device();Cache cache(h,t,d,options.seed+8);auto q=random_values(std::size_t(h)*d,options.seed);auto ref=attention_reference(q,cache);
+    std::cerr<<"seed="<<options.seed<<" iterations="<<options.iterations<<" order="<<options.order<<"\n";
     DeviceBuffer<float> dq(q.size()),dk(cache.k.size()),dv(cache.v.size()),out(q.size());DeviceBuffer<int> table(cache.table.size());
     dq.upload(q);dk.upload(cache.k);dv.upload(cache.v);table.upload(cache.table);Events timer;
-    std::cout<<"kernel,heads,tokens,dim,splits,ms,max_abs_error\n";
+    std::cout<<std::setprecision(9)<<"kernel,heads,tokens,dim,splits,ms,max_abs_error,scratch_bytes\n";
     // Both unsplit and split executions are checked against an independent dense reference.
-    for(int splits: {1,2,4,8}){
+    const int choices[]={1,2,4,8};
+    for(int position=0;position<4;++position){
+        int splits=choices[(position+options.order-1)%4];
         DeviceBuffer<float> partial(std::size_t(h)*splits*(d+2));
         auto launch=[&]{decode<<<dim3(h,splits),32>>>(dq.data,dk.data,dv.data,table.data,partial.data,t,d,cache.pages,splits);
                        finish<<<h,32>>>(partial.data,out.data,d,splits);};
+        CUDA(cudaMemset(out.data,0xff,out.size*sizeof(float)));
+        CUDA(cudaMemset(partial.data,0xff,partial.size*sizeof(float)));
         launch();CUDA(cudaGetLastError());CUDA(cudaDeviceSynchronize());float error=compare(out.download(),ref,2e-5f,2e-3f);
-        float ms=timer.measure(launch);std::cout<<"paged_decode,"<<h<<","<<t<<","<<d<<","<<splits<<","<<ms<<","<<error<<"\n";
+        float ms=timer.measure(launch,options.iterations);std::cout<<"paged_decode,"<<h<<","<<t<<","<<d<<","<<splits<<","<<ms<<","<<error<<","<<partial.size*sizeof(float)<<"\n";
     }
 }catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}}

@@ -1,5 +1,14 @@
 # Validation status — November 29, 2026
 
+## Repeated Split-KV sweep prepared
+
+The CLI now accepts reproducible Q/K/V seeds, timing iterations and rotated
+split order, with scratch-size CSV accounting and NaN-poisoned validation
+buffers. GPU kernel implementations are unchanged. A 16-workload, four-process
+trial sweep is prepared: 64 processes, 256 split measurements, 64 summaries.
+All three local CTest groups passed. New CUDA build, seven GPU cases, memory
+checks and measured results remain pending. See BENCHMARK_SUITE.md.
+
 ## Verified locally
 
 - CMake CPU Debug configure/build with AppleClang 21.0.0.

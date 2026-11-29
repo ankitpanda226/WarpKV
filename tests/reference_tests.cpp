@@ -1,4 +1,5 @@
 #include "reference.hpp"
+#include "benchmark_options.hpp"
 int main(){try{
     Cache c(1,2,2);c.k.assign(c.k.size(),0);c.v.assign(c.v.size(),0);
     c.v[c.offset(0,0)]=2;c.v[c.offset(0,0)+1]=4;c.v[c.offset(0,1)]=6;c.v[c.offset(0,1)+1]=8;
@@ -9,5 +10,13 @@ int main(){try{
     require(r.denom==2&&r.weighted[0]/r.denom==4&&r.weighted[1]/r.denom==6,"stable merge");
     Cache paged(2,33,7);require(paged.table[0]!=0,"identity page mapping");
     require(paged.offset(0,15)+7!=paged.offset(0,16),"page boundary was contiguous");
+    auto options=parse_options({"32","8192","256","--seed","123","--iterations","9","--order","4"});
+    require(options.heads==32&&options.tokens==8192&&options.dim==256&&options.seed==123&&options.iterations==9&&options.order==4,"benchmark options");
+    for(const auto& args:std::vector<std::vector<std::string>>{{"1"},{"33","1","1"},{"1","8193","1"},{"1","1","257"},{"--order","5"},{"--iterations","0"},{"--seed","1","--seed","2"},{"--unknown","1"},{"--seed"}}){
+        bool rejected=false;try{parse_options(args);}catch(const std::exception&){rejected=true;}require(rejected,"invalid options accepted");
+    }
+    Cache same(2,17,7,11),different(2,17,7,99),again(2,17,7,99);
+    require(same.k!=different.k&&same.v!=different.v,"seed did not change cache");
+    require(different.k==again.k&&different.v==again.v,"seed was not reproducible");
     std::cout<<"WarpKV reference tests passed\n";
 }catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}}

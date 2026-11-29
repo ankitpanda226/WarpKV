@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-#SBATCH --job-name=warpkv-smoke
+#SBATCH --job-name=warpkv-sweep
 #SBATCH --nodes=1
+#SBATCH --exclude=cook033,cook034
 #SBATCH --ntasks=1
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=4
@@ -30,11 +31,22 @@ nvcc --version > "$RUN/nvcc.txt"
 cmake --version > "$RUN/cmake.txt"
 srun --ntasks=1 nvidia-smi > "$RUN/gpus.txt"
 srun --ntasks=1 nvidia-smi topo -m > "$RUN/topology.txt"
-find kernels include tests scripts config CMakeLists.txt cook.sbatch -type f -print0 | sort -z | xargs -0 sha256sum > "$RUN/source-sha256.txt"
+find kernels include tests scripts config CMakeLists.txt cook.sbatch -type d -name __pycache__ -prune -o -type f ! -name '*.pyc' -print0 | sort -z | xargs -0 sha256sum > "$RUN/source-sha256.txt"
 # native requires CMake >=3.24; set CUDA_ARCHITECTURES=61/75/etc. only after checking the assigned GPU.
 cmake -S . -B build-gpu -DENABLE_CUDA=ON -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_CUDA_ARCHITECTURES="${CUDA_ARCHITECTURES:-native}" 2>&1 | tee "$RUN/configure.txt"
 cmake --build build-gpu --parallel "${SLURM_CPUS_PER_TASK:-4}" 2>&1 | tee "$RUN/build.txt"
 srun --ntasks=1 ctest --test-dir build-gpu --output-on-failure 2>&1 | tee "$RUN/tests.txt"
 srun --ntasks=1 ./build-gpu/warpkv 8 513 64 > "$RUN/benchmark.csv"
+if command -v compute-sanitizer >/dev/null; then
+  compute-sanitizer --version > "$RUN/sanitizer-version.txt"
+  srun --ntasks=1 compute-sanitizer --tool memcheck --error-exitcode 99 \
+    ./build-gpu/warpkv 3 17 33 --iterations 1 > "$RUN/memcheck-ragged.txt" 2>&1
+  srun --ntasks=1 compute-sanitizer --tool memcheck --error-exitcode 99 \
+    ./build-gpu/warpkv 1 1 256 --iterations 1 > "$RUN/memcheck-empty-splits.txt" 2>&1
+else
+  echo 'compute-sanitizer unavailable; memory checks not run' > "$RUN/sanitizer-status.txt"
+fi
+srun --ntasks=1 python3 scripts/benchmark_suite.py --executable ./build-gpu/warpkv \
+  --output "$RUN/splitkv-sweep" --trials 4 --iterations 20 2>&1 | tee "$RUN/sweep-progress.txt"
 date -u +%FT%TZ > "$RUN/end-utc.txt"
