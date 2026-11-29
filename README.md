@@ -38,24 +38,26 @@ ctest --test-dir build-gpu --output-on-failure
 ./build-gpu/warpkv 4 131 64
 ```
 
-Compiler/toolkit compatibility is checked by CMake on the target host. The prior
-plan reports CUDA 12.6.3, GCC 11.5 and CMake 3.31.10; these are not verified in
-this checkout. CUDA 12.6 cannot compile native Blackwell code; use a compatible
+Compiler/toolkit compatibility is checked by CMake on the target host. User-supplied
+COOK output confirms the CUDA 12.6.3 and CMake 3.31.10 module names; the host
+compiler and actual GPU build remain unverified. CUDA 12.6 cannot compile native Blackwell code; use a compatible
 newer toolkit for Blackwell, or select a supported T4/1080 Ti allocation.
 
 ## COOK remote execution
 
 ```bash
 bash scripts/cook.sh inspect
-# Edit config/modules.sh with the discovered CUDA/GCC/NCCL module names.
+# The supplied module names are configured in config/modules.sh.
 bash scripts/cook.sh submit gtx
 bash scripts/cook.sh status
 bash scripts/cook.sh fetch
 ```
 
 SSH uses config/ssh_config for cook.cs.umass.edu and ankitpanda@umass.edu.
-Connect to the university VPN if required; authenticate through your local SSH
-agent or terminal prompt. No passwords or private keys belong in this repository.
+Run these scripts in your own Mac Terminal and enter your university password
+when SSH prompts. A submit may prompt multiple times (mkdir, upload, submission).
+Connect to the university VPN if required. SSH keys are optional and are not
+required for the selected password-login workflow. No passwords or private keys belong in this repository.
 The scripts use the SSH config directly and do not change ~/.ssh/config.
 
 `submit` syncs source without deleting remote files, creates an independent

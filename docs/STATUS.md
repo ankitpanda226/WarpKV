@@ -1,4 +1,4 @@
-# Validation status — November 27, 2026
+# Validation status — November 29, 2026
 
 ## Verified locally
 
@@ -11,18 +11,25 @@
   repository paths containing spaces.
 - Invalid partition input: rejected before connecting.
 
+## COOK configuration
+
+User-supplied module and partition output confirmed cuda/12.6.3,
+cmake/3.31.10, ninja/1.13.0 and python/3.10.21. config/modules.sh now loads
+these exact module names. gtx is the reported default partition; each partition
+has a two-hour maximum. See COOK_ENVIRONMENT.md for the evidence boundaries.
+
+The selected workflow uses the user's password-authenticated Terminal:
+code locally, upload a source snapshot, submit via Slurm, download results,
+and analyze locally. No SSH key is required. The assistant does not authenticate
+to COOK or receive passwords.
+
 ## Pending on COOK
 
-SSH reached cook.cs.umass.edu but noninteractive authentication failed with
-Permission denied (publickey,gssapi-keyex,gssapi-with-mic,password,keyboard-interactive).
 The local session has no CUDA compiler or NVIDIA GPU. GPU source has been
 written and reviewed but has not been compiled, correctness-tested or timed.
+Loading the listed modules and compiler compatibility still require the first
+allocated smoke job. No actual jobs have been submitted from these repositories.
 
-config/ssh_config contains the recovered hostname/account. config/modules.sh
-is intentionally empty until actual COOK module names can be inspected. No
-remote files were changed, Slurm jobs submitted or starter directories deleted.
-
-After authentication works, run scripts/cook.sh inspect, configure module
-loads, submit the smoke job and fetch its results. Only then mark CUDA build,
-GPU correctness and measured performance as verified. Advanced roadmap features
-listed in README.md remain unimplemented.
+Only mark GPU correctness and performance verified after inspecting job exit
+status, test output and benchmark CSV. Advanced roadmap features listed in the
+README remain unimplemented.

@@ -1,5 +1,5 @@
-# Sourced on COOK inside the Slurm allocation, after /etc/profile.
-# Run scripts/cook.sh inspect to discover the actual module names.
-# Set the required module load commands here, e.g. the verified CUDA/GCC modules.
-# No module names are assumed. nvcc, cmake and (CollectiveForge) NCCL must be visible.
-# CUDA 12.6.3 / GCC 11.5 were reported in the earlier project plan.
+# Sourced inside a COOK Slurm allocation after /etc/profile.
+# Exact module names supplied from COOK's module avail on November 29, 2026.
+# Module loading and compiler compatibility remain to be validated by the GPU job.
+module purge
+module load cuda/12.6.3 cmake/3.31.10 ninja/1.13.0 python/3.10.21
