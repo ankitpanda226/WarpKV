@@ -2,8 +2,9 @@
 
 CUDA C++ paged decode attention with online stable softmax and Split-KV reduction.
 
-**Status:** first GPU milestone validated on GTX 1080 Ti. A broader repeated
-benchmark sweep is implemented and tested locally; its GPU run is pending.
+**Status:** GPU correctness, memory checks and a repeated 16-workload sweep
+validated on GTX 1080 Ti. Adaptive selection and framework integrations remain
+in progress.
 
 ## Implemented
 
@@ -28,18 +29,28 @@ comparison against PyTorch, FlashAttention or a vendor library.
 [Run report](docs/RUN_3743.md) · [Benchmark CSV](evidence/run-3743/benchmark.csv) ·
 [Evidence provenance](evidence/README.md)
 
-## Prepared broader evaluation
+## Repeated 16-workload evaluation
 
-The next Slurm run covers 16 workloads spanning 1–32 heads, 1–8192 tokens and
-head dimensions up to 256: 64 independent processes and 256 split measurements.
-Each process varies inputs, rotates split order and validates every candidate.
-Summaries record medians, quartiles, ranges, errors and scratch bytes.
+Job 3797 passed **10/10 correctness/tooling checks** and both Compute Sanitizer
+memory checks. All 64 process trials, 256 samples and 64 summary rows were
+audited. Workloads span 1–32 heads, 1–8192 tokens and dimensions up to 256.
+Inputs vary across processes and all four starting split orders are balanced.
 
-All three local test groups pass, including benchmark parser, aggregation,
-process-failure and timeout handling. The expanded 10-check GPU suite, memory
-checks and broader performance results are **pending**, so the first-run numbers
-above remain the only measured performance claim.
-[Evaluation protocol](docs/BENCHMARK_SUITE.md).
+On GTX 1080 Ti, split-8 provided a **4.32× geometric-mean speedup over split-1**
+across the 16 workloads, with a maximum of 7.95×. It had the lowest median on
+12/16 workloads; split-4 won the three 17-token cases, while splits 1/2 tied
+on the single-token case. Split-8 slowed that single-token case by 16% versus
+the best median. No adaptive selector is implemented yet.
+
+Largest observed absolute error against the CPU reference was 6.62e-8. Each
+process measures decode plus merge after three warmups, with 20 CUDA-event
+iterations; generation, allocation, transfers and CPU validation are excluded.
+These are four-trial results from one allocation, without a vendor baseline.
+
+[Repeated-run report](docs/RUN_3797.md) ·
+[Summary CSV](evidence/run-3797/splitkv-sweep/summary.csv) ·
+[Trial CSV](evidence/run-3797/splitkv-sweep/trials.csv) ·
+[Evaluation protocol](docs/BENCHMARK_SUITE.md)
 
 ## Build and run
 
@@ -81,7 +92,7 @@ bash scripts/cook.sh fetch
 
 ## Next work
 
-Run and audit the broader sweep before adaptive split selection. Cache
+Investigate adaptive split selection with frozen rules and fresh-shape evaluation. Cache
 append/eviction, GQA, FP16, INT8/INT4 quantization, PyTorch bindings, Triton and
 prefill attention are not implemented.
 

@@ -19,5 +19,54 @@
     "source": "results/remote/20261129T080157Z-2085581/results/cook-3743/exit-code.txt",
     "published": "evidence/run-3743/exit-code.txt",
     "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3797",
+    "snapshot": "20261129T214127Z-2120056",
+    "source": "results/remote/20261129T214127Z-2120056/results/cook-3797/splitkv-sweep/summary.csv",
+    "published": "evidence/run-3797/splitkv-sweep/summary.csv",
+    "sha256": "3826abfcc561ee3d780616391991fc33af8583b3d609ba186727d6a1943415f0"
+  },
+  {
+    "job": "3797",
+    "snapshot": "20261129T214127Z-2120056",
+    "source": "results/remote/20261129T214127Z-2120056/results/cook-3797/splitkv-sweep/trials.csv",
+    "published": "evidence/run-3797/splitkv-sweep/trials.csv",
+    "sha256": "0e7899502b3283d33d2d5a437b113e49614c2d9cfe91cd30cf83e5bf03b56aab"
+  },
+  {
+    "job": "3797",
+    "snapshot": "20261129T214127Z-2120056",
+    "source": "results/remote/20261129T214127Z-2120056/results/cook-3797/splitkv-sweep/manifest.json",
+    "published": "evidence/run-3797/splitkv-sweep/manifest.json",
+    "sha256": "56015db3c9640fba576755d6f2ac315264363fb41d2e89205d7523d475174c52"
+  },
+  {
+    "job": "3797",
+    "snapshot": "20261129T214127Z-2120056",
+    "source": "results/remote/20261129T214127Z-2120056/results/cook-3797/tests.txt",
+    "published": "evidence/run-3797/tests.txt",
+    "sha256": "0c3d4649cca3b7a3059c60a9e7216e8cb67f7cb1d2a049eb05c01c499b901d15"
+  },
+  {
+    "job": "3797",
+    "snapshot": "20261129T214127Z-2120056",
+    "source": "results/remote/20261129T214127Z-2120056/results/cook-3797/exit-code.txt",
+    "published": "evidence/run-3797/exit-code.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3797",
+    "snapshot": "20261129T214127Z-2120056",
+    "source": "results/remote/20261129T214127Z-2120056/results/cook-3797/memcheck-ragged.txt",
+    "published": "evidence/run-3797/memcheck-ragged.txt",
+    "sha256": "11da9902de2ab54820489c570b9353175ece5ff069ef97597b39df2c3489afed"
+  },
+  {
+    "job": "3797",
+    "snapshot": "20261129T214127Z-2120056",
+    "source": "results/remote/20261129T214127Z-2120056/results/cook-3797/memcheck-empty-splits.txt",
+    "published": "evidence/run-3797/memcheck-empty-splits.txt",
+    "sha256": "31b34cb8bd482bcc47e3006f1ceadae30def6ae2a7f694dc35057819c13bfd93"
   }
 ]

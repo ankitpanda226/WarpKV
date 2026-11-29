@@ -8,5 +8,6 @@ historical snapshots; the current source may include later changes.
 Full raw run trees, GPU binaries, shared software and authentication material
 are excluded from Git. The accompanying `docs/RUN_*.md` reports describe the
 validation, measurement methods and limitations. CPU CI does not rerun GPU jobs.
-Only recorded successful measurements support performance claims; a failed
-profiling attempt is included to document unavailable counter access.
+Only recorded successful measurements support performance claims. Job 3797
+contains the repeated sweep and memory checks; no hardware-counter profiling
+was performed for that run.

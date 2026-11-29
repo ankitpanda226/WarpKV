@@ -71,6 +71,11 @@ across GPU models as if it were an implementation improvement.
 
 ## Validation status
 
+Job 3797 completed this protocol: 10/10 checks passed, both memchecks reported
+zero errors, and all 64 processes / 256 samples / 64 summary rows were audited.
+See RUN_3797.md for measured results and limitations. The preparation notes below
+describe validation performed before that GPU run.
+
 Local CPU reference/options tests, parser/statistics/scheduling tests, simulated
 process-failure/timeout evidence checks and the mocked remote snapshot workflow
 passed. Bash syntax passed. New CUDA compilation, seven GPU correctness cases,

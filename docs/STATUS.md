@@ -1,5 +1,15 @@
 # Validation status — November 29, 2026
 
+## Repeated Split-KV sweep verified — job 3797
+
+The expanded build passed all 10 tests on GTX 1080 Ti; both memchecks reported
+zero errors. All 16 source hashes, 64 process records, 256 unique samples and
+64 independently recomputed summary rows were verified. Split-8 was fastest by
+median on 12/16 workloads, with a 4.31562× geometric-mean speedup over split-1.
+Split-4 won all three 17-token workloads; splits 1/2 tied on the single-token
+case. Max absolute error was 6.61239028e-8. See RUN_3797.md for timing scope,
+spread and limitations. Adaptive dispatch and vendor comparisons remain pending.
+
 ## Repeated Split-KV sweep prepared
 
 The CLI now accepts reproducible Q/K/V seeds, timing iterations and rotated
