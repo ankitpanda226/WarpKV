@@ -1,5 +1,15 @@
 # Validation status — November 29, 2026
 
+## GQA/MQA implementation prepared
+
+Separate query/KV heads are implemented with `--kv-heads`; the default remains
+MHA. The CPU oracle supports contiguous sharing groups and passes known-answer
+and expanded-MHA equivalence checks. CSV schema 2 adds KV heads and K+V bytes;
+aggregation keeps different KV layouts separate. The next GTX run adds five
+GPU cases (19 total checks), two GQA memory checks and a 12-workload profile
+(48 processes / 192 samples). GPU compilation and all GQA measurements are
+pending. See GROUPED_QUERY_ATTENTION.md for semantics and measurement limits.
+
 ## Frozen split selector verified — job 3826
 
 All 14 tests and both memchecks passed on GTX 1080 Ti. All 16 source hashes,

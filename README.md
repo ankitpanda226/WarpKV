@@ -110,8 +110,13 @@ all-candidate distributions, not separately timed auto-mode or CPU dispatch.
 
 ## Next work
 
+Grouped-query and multi-query decode are implemented locally through
+`--kv-heads`, with CPU validation and KV-byte accounting. Their new CUDA build
+and repeated GPU sweep are pending; existing published results above cover
+the earlier MHA implementation. See [GQA design and validation plan](docs/GROUPED_QUERY_ATTENTION.md).
+
 Broaden split-selection evaluation across GPUs and fresh shapes. Cache
-append/eviction, GQA, FP16, INT8/INT4 quantization, PyTorch bindings, Triton and
+append/eviction, FP16, INT8/INT4 quantization, PyTorch bindings, Triton and
 prefill attention are not implemented.
 
 Related projects: [TensorForge](https://github.com/ankitpanda226/TensorForge) ·

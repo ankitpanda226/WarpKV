@@ -41,12 +41,12 @@ srun --ntasks=1 ./build-gpu/warpkv 8 513 64 > "$RUN/benchmark.csv"
 if command -v compute-sanitizer >/dev/null; then
   compute-sanitizer --version > "$RUN/sanitizer-version.txt"
   srun --ntasks=1 compute-sanitizer --tool memcheck --error-exitcode 99 \
-    ./build-gpu/warpkv 3 17 33 --iterations 1 > "$RUN/memcheck-ragged.txt" 2>&1
+    ./build-gpu/warpkv 8 17 33 --kv-heads 2 --iterations 1 > "$RUN/memcheck-ragged.txt" 2>&1
   srun --ntasks=1 compute-sanitizer --tool memcheck --error-exitcode 99 \
-    ./build-gpu/warpkv 1 1 256 --iterations 1 > "$RUN/memcheck-empty-splits.txt" 2>&1
+    ./build-gpu/warpkv 8 1 256 --kv-heads 1 --iterations 1 > "$RUN/memcheck-empty-splits.txt" 2>&1
 else
   echo 'compute-sanitizer unavailable; memory checks not run' > "$RUN/sanitizer-status.txt"
 fi
 srun --ntasks=1 python3 scripts/benchmark_suite.py --executable ./build-gpu/warpkv \
-  --output "$RUN/splitkv-heldout" --profile heldout --trials 4 --iterations 20 2>&1 | tee "$RUN/sweep-progress.txt"
+  --output "$RUN/gqa-sweep" --profile gqa --trials 4 --iterations 20 2>&1 | tee "$RUN/sweep-progress.txt"
 date -u +%FT%TZ > "$RUN/end-utc.txt"
