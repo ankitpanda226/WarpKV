@@ -61,3 +61,10 @@ project config now references ~/.ssh/id_ed25519_cook with macOS agent/keychain
 support. Both key files were absent at inspection; creation, public-key upload
 and authentication remain pending the user's Terminal steps. No encryption
 settings or warning suppression changed. See SSH_KEY_LOGIN.md.
+
+## SSH key verified in user Terminal
+
+User-supplied output showed SSH_OK for the project configuration with BatchMode
+on after key creation/public-key installation/agent loading. User-operated
+uploads and jobs remain the chosen workflow. No warning suppression or server
+SSH configuration change was made.

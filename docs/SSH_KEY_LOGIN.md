@@ -35,3 +35,12 @@ hybrid post-quantum algorithms; server-side configuration/support needs CSCF
 attention. No server configuration or encryption algorithms were changed.
 
 Reference: https://www.openssh.org/pq.html
+
+## User verification
+
+On November 29, 2026 the user created the passphrase-protected dedicated key,
+installed its public half, added it to the macOS agent, and ran the project
+configuration test. Terminal output printed SSH_OK with BatchMode enabled.
+Key authentication is therefore verified in the user's Terminal. The assistant
+has not used the key for authenticated remote commands. The post-quantum
+warning remains visible, unchanged and separate from this authentication result.
