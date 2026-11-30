@@ -1181,5 +1181,852 @@
     "source": "results/remote/20261129T233257Z-2128626/results/cook-3837/gqa-sweep/trials.csv",
     "published": "evidence/run-3837/gqa-sweep/trials.csv",
     "sha256": "e87dbe048d436d094f8063b105acfad3a809dca703bf929a309e32edc74ef1e9"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/tests.txt",
+    "published": "evidence/run-3872/tests.txt",
+    "sha256": "70c6d115395858b5193997a732fedb98cdb577e7d07e77fd803a5f132e353635"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/exit-code.txt",
+    "published": "evidence/run-3872/exit-code.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/source-sha256.txt",
+    "published": "evidence/run-3872/source-sha256.txt",
+    "sha256": "0ec7065633e91b8a8939aed29ecb64ca42b92c2cf977b4c3b45af9c0f2f7988e"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-environment.json",
+    "published": "evidence/run-3872/torch-environment.json",
+    "sha256": "edbbd2f0b92816464af55e06a428fd227037bff25d2555b684f6a566ee2791e8"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/bridge-sha256.txt",
+    "published": "evidence/run-3872/bridge-sha256.txt",
+    "sha256": "ad4c743542ec9e6677050c029f1f129df6e403dd0e71b993c8edba5c28db115e"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/bridge-libraries.txt",
+    "published": "evidence/run-3872/bridge-libraries.txt",
+    "sha256": "7920bfbe73ec075e8525e0a8f7c8a529366d226d1b69be78d35ccc46e2bb74fd"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/start-utc.txt",
+    "published": "evidence/run-3872/start-utc.txt",
+    "sha256": "d5e6f9586f87b8e1c68fccc8df109f080649defe5d7025f5ba323dcc1e92d603"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/end-utc.txt",
+    "published": "evidence/run-3872/end-utc.txt",
+    "sha256": "f63888aac45706007392ba4a0e37652135d87c39b207406e9376239e0b053fd0"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/nvcc.txt",
+    "published": "evidence/run-3872/nvcc.txt",
+    "sha256": "d039bce5999cd136f7ea930eee0408e108a8887b3ae7b0050de6071f20cd9817"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/build.txt",
+    "published": "evidence/run-3872/build.txt",
+    "sha256": "1f2030ce0f43eacb23c8f9f398108d35b6c149c7c6028c39db057f909304e508"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/manifest.json",
+    "published": "evidence/run-3872/torch-sweep/manifest.json",
+    "sha256": "365deb24f788c5a313c45a75633008e56f636a56b9b14923ad7ef0a3c190e296"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/001_8x2x129x64_trial3.json",
+    "published": "evidence/run-3872/torch-sweep/raw/001_8x2x129x64_trial3.json",
+    "sha256": "ca5b7602eacd7c8138b139fcac77426ee5916e62202a7e38bd85fddfc097ccaa"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/001_8x2x129x64_trial3.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/001_8x2x129x64_trial3.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/001_8x2x129x64_trial3.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/001_8x2x129x64_trial3.stdout.json",
+    "sha256": "8933281ede137d2c55d8aec8837fca287ea42bb24504d129febbd9db282d0605"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/002_32x8x2048x64_trial5.json",
+    "published": "evidence/run-3872/torch-sweep/raw/002_32x8x2048x64_trial5.json",
+    "sha256": "d362f03fa51832184e82b6e25f04f380e0e7b410e0899382f05e3aaa2fcd06e1"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/002_32x8x2048x64_trial5.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/002_32x8x2048x64_trial5.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/002_32x8x2048x64_trial5.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/002_32x8x2048x64_trial5.stdout.json",
+    "sha256": "b2ad1821ae8507c4d9e146d20039ee3b3d971003842dca1f09863516c08948f7"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/003_32x8x2048x64_trial2.json",
+    "published": "evidence/run-3872/torch-sweep/raw/003_32x8x2048x64_trial2.json",
+    "sha256": "c70eff9bf341094f8484792bae213a3307eafe7fcbd2c7af7289b58b71147115"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/003_32x8x2048x64_trial2.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/003_32x8x2048x64_trial2.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/003_32x8x2048x64_trial2.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/003_32x8x2048x64_trial2.stdout.json",
+    "sha256": "57ea4584dc05640404c2000c11a56998388032808dd751f638b6b448d6c072d8"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/004_8x1x8192x256_trial4.json",
+    "published": "evidence/run-3872/torch-sweep/raw/004_8x1x8192x256_trial4.json",
+    "sha256": "8b8e7c80e26b86c6d4b04d9ab841e32f4f6382046553215e914720f71f57a5dc"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/004_8x1x8192x256_trial4.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/004_8x1x8192x256_trial4.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/004_8x1x8192x256_trial4.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/004_8x1x8192x256_trial4.stdout.json",
+    "sha256": "ef7416d41e91d85c4905a8d80aa19457aa8396761b6aa9c30a8b1b2e4d7a3559"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/005_8x8x17x33_trial3.json",
+    "published": "evidence/run-3872/torch-sweep/raw/005_8x8x17x33_trial3.json",
+    "sha256": "3816c2a206670465527f138913f4994b1d68acfe00cbf90f2ac2ef1d4fc115be"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/005_8x8x17x33_trial3.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/005_8x8x17x33_trial3.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/005_8x8x17x33_trial3.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/005_8x8x17x33_trial3.stdout.json",
+    "sha256": "b9317ea46793db422aa1b0113c2a4ad2beb084577bc1661e68bf68da99bd7ecc"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/006_8x2x129x64_trial6.json",
+    "published": "evidence/run-3872/torch-sweep/raw/006_8x2x129x64_trial6.json",
+    "sha256": "61823985ff57f30fd4b485189efac3446e9e62301af96b36cc7baaa96aaf9e75"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/006_8x2x129x64_trial6.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/006_8x2x129x64_trial6.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/006_8x2x129x64_trial6.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/006_8x2x129x64_trial6.stdout.json",
+    "sha256": "9c9e2a0058fedfe5ceb08353121abb7416abb432de0b0b3ac4bebb3a226a29c0"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/007_16x4x513x128_trial2.json",
+    "published": "evidence/run-3872/torch-sweep/raw/007_16x4x513x128_trial2.json",
+    "sha256": "808190cf254e004b4227a6b24dabfd7ad8bd789c5c968f88b61cc9606e49f6b5"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/007_16x4x513x128_trial2.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/007_16x4x513x128_trial2.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/007_16x4x513x128_trial2.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/007_16x4x513x128_trial2.stdout.json",
+    "sha256": "b41cc4424e29be3fa1965ee436f9a37e8f1053331b8afe27eb87b54b5252b933"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/008_1x1x1x1_trial4.json",
+    "published": "evidence/run-3872/torch-sweep/raw/008_1x1x1x1_trial4.json",
+    "sha256": "cfe2766d25af9031b977c7970bc6b6ef8a44e36d380c3661ba0788df7e09d567"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/008_1x1x1x1_trial4.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/008_1x1x1x1_trial4.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/008_1x1x1x1_trial4.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/008_1x1x1x1_trial4.stdout.json",
+    "sha256": "ae54df6c91d5143fd63f867ae039d263a390e7914bbe4104cf3f29bbbfaab6cf"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/009_8x2x129x64_trial2.json",
+    "published": "evidence/run-3872/torch-sweep/raw/009_8x2x129x64_trial2.json",
+    "sha256": "dc74e2b0feb80bd6a27f3260e6eba095426c7282778de18dc23b52fbef0decc2"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/009_8x2x129x64_trial2.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/009_8x2x129x64_trial2.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/009_8x2x129x64_trial2.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/009_8x2x129x64_trial2.stdout.json",
+    "sha256": "67f93623da0dc94b15e70fc1646b5ec91f8dafe36549f3c59f744cf64c36e93a"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/010_8x8x17x33_trial6.json",
+    "published": "evidence/run-3872/torch-sweep/raw/010_8x8x17x33_trial6.json",
+    "sha256": "7bb155462bb322546d412d9fc889e53ef42816260a165038821272b4afb663c6"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/010_8x8x17x33_trial6.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/010_8x8x17x33_trial6.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/010_8x8x17x33_trial6.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/010_8x8x17x33_trial6.stdout.json",
+    "sha256": "4e7c3a4470befb211b58dd351b4d708f41a31a58b323519cd851516ac418bbe9"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/011_16x4x513x128_trial5.json",
+    "published": "evidence/run-3872/torch-sweep/raw/011_16x4x513x128_trial5.json",
+    "sha256": "0837f291e33e405141951138eb16f93070cf3ddad9e3c01c9dd167d3261a06a4"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/011_16x4x513x128_trial5.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/011_16x4x513x128_trial5.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/011_16x4x513x128_trial5.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/011_16x4x513x128_trial5.stdout.json",
+    "sha256": "acc77c469cfb04a083d948e913d935d938e7533b72eb12dad46045ce77cfd964"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/012_32x8x2048x64_trial6.json",
+    "published": "evidence/run-3872/torch-sweep/raw/012_32x8x2048x64_trial6.json",
+    "sha256": "90679987dc244e6c1ba8e6e909e544cc1fb25b4352133f1598c07b9e20c8d6f9"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/012_32x8x2048x64_trial6.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/012_32x8x2048x64_trial6.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/012_32x8x2048x64_trial6.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/012_32x8x2048x64_trial6.stdout.json",
+    "sha256": "a29e944f506b94d69f77b94a93fe1d9369e4218b2f60b1f4a00bcb851b023c7a"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/013_8x1x8192x256_trial5.json",
+    "published": "evidence/run-3872/torch-sweep/raw/013_8x1x8192x256_trial5.json",
+    "sha256": "0fd75ff1325decef5923dc0b804dc09affe79e564491276543eee68c89a43e3e"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/013_8x1x8192x256_trial5.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/013_8x1x8192x256_trial5.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/013_8x1x8192x256_trial5.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/013_8x1x8192x256_trial5.stdout.json",
+    "sha256": "9cabb36e1a90ec77d83652af1da3e84dfba58c1b6a156a3d01b004df71362d30"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/014_8x1x8192x256_trial3.json",
+    "published": "evidence/run-3872/torch-sweep/raw/014_8x1x8192x256_trial3.json",
+    "sha256": "6a07041750a7d63b78fa78b06569a86d12a79c6db13ab37e0493920654432126"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/014_8x1x8192x256_trial3.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/014_8x1x8192x256_trial3.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/014_8x1x8192x256_trial3.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/014_8x1x8192x256_trial3.stdout.json",
+    "sha256": "e06c86a3105f7cfbd18f6bc18c44edb213d07926d474c9954225a3935d9744f7"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/015_8x2x129x64_trial5.json",
+    "published": "evidence/run-3872/torch-sweep/raw/015_8x2x129x64_trial5.json",
+    "sha256": "24a745c9ee1d11d2618ae4d80f75afe794d039019092a9a8515d7623bfad8943"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/015_8x2x129x64_trial5.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/015_8x2x129x64_trial5.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/015_8x2x129x64_trial5.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/015_8x2x129x64_trial5.stdout.json",
+    "sha256": "2c839beb175f02669b4eacfba262bfa80ab6cf533c1c446edbdcf2bf949b333c"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/016_16x4x513x128_trial4.json",
+    "published": "evidence/run-3872/torch-sweep/raw/016_16x4x513x128_trial4.json",
+    "sha256": "3867983319abb06896950e8f3c279f6c67304a3aca9e057ee65bca459f5cbf42"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/016_16x4x513x128_trial4.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/016_16x4x513x128_trial4.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/016_16x4x513x128_trial4.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/016_16x4x513x128_trial4.stdout.json",
+    "sha256": "9971bc9736e5e8d9aadb3d9292719fc5cfbfe8fbed08237e0a9e53bba27a24e5"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/017_8x1x8192x256_trial1.json",
+    "published": "evidence/run-3872/torch-sweep/raw/017_8x1x8192x256_trial1.json",
+    "sha256": "6a13d168ff3d99ceed38add7009ee990538c145a12b04e191d413db4a285a8a5"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/017_8x1x8192x256_trial1.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/017_8x1x8192x256_trial1.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/017_8x1x8192x256_trial1.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/017_8x1x8192x256_trial1.stdout.json",
+    "sha256": "785ac77f3fdd0cc0a7eff0fceb4642861c79eeef74ba31a0a5772a991edfcb2c"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/018_8x8x17x33_trial2.json",
+    "published": "evidence/run-3872/torch-sweep/raw/018_8x8x17x33_trial2.json",
+    "sha256": "6a755c57f4b6ce6347e4d58e7ecde01a2f67d8fb95261a7b42e16b3dcf84c477"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/018_8x8x17x33_trial2.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/018_8x8x17x33_trial2.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/018_8x8x17x33_trial2.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/018_8x8x17x33_trial2.stdout.json",
+    "sha256": "e4cb92611c55a888d179069c55c260000f2232005d19e98367ad37e7bbe2b7db"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/019_8x1x8192x256_trial6.json",
+    "published": "evidence/run-3872/torch-sweep/raw/019_8x1x8192x256_trial6.json",
+    "sha256": "975622776bb7b5d50e8987c884d34883c81325401428834f7ca80215253867d8"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/019_8x1x8192x256_trial6.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/019_8x1x8192x256_trial6.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/019_8x1x8192x256_trial6.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/019_8x1x8192x256_trial6.stdout.json",
+    "sha256": "95cd3359790f7c04edcb3d4200e3093d534ca8696838075a824ab54fa84f112f"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/020_1x1x1x1_trial5.json",
+    "published": "evidence/run-3872/torch-sweep/raw/020_1x1x1x1_trial5.json",
+    "sha256": "128c5274d3be579cff19031c767c08e96264a1d87ae4cfa990e55de4d1f9036e"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/020_1x1x1x1_trial5.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/020_1x1x1x1_trial5.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/020_1x1x1x1_trial5.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/020_1x1x1x1_trial5.stdout.json",
+    "sha256": "19c20032cacda7f2aae7a4ad7112f609ccbd13c6917660f5d674ac24ed2b8dc1"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/021_8x2x129x64_trial4.json",
+    "published": "evidence/run-3872/torch-sweep/raw/021_8x2x129x64_trial4.json",
+    "sha256": "cf1a733308155a6d9bce10fc8c3310873cd436baeb812afa40a94e6e1645bb04"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/021_8x2x129x64_trial4.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/021_8x2x129x64_trial4.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/021_8x2x129x64_trial4.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/021_8x2x129x64_trial4.stdout.json",
+    "sha256": "b102439b55caaac33ba01d524a5609fe57fa1a145ef86f6b3e225ca255ef5a30"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/022_8x1x8192x256_trial2.json",
+    "published": "evidence/run-3872/torch-sweep/raw/022_8x1x8192x256_trial2.json",
+    "sha256": "c3c111c3026431fa40216a4bc03a90d9bbc9be8defd1a7e7da627f38bc59203d"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/022_8x1x8192x256_trial2.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/022_8x1x8192x256_trial2.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/022_8x1x8192x256_trial2.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/022_8x1x8192x256_trial2.stdout.json",
+    "sha256": "5a7c7579a547e3e2896bf9a89c1558ad17537c612b042c7b1309d9782a3acf63"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/023_1x1x1x1_trial1.json",
+    "published": "evidence/run-3872/torch-sweep/raw/023_1x1x1x1_trial1.json",
+    "sha256": "b60dd4222afd782d38ecba912157ce0d4849da3b9d2e5dc63015be6779c07258"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/023_1x1x1x1_trial1.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/023_1x1x1x1_trial1.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/023_1x1x1x1_trial1.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/023_1x1x1x1_trial1.stdout.json",
+    "sha256": "0dc9f36607d657911f60e528bf9c730caa4e23cfa35a042e272d76c9a1058df3"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/024_16x4x513x128_trial3.json",
+    "published": "evidence/run-3872/torch-sweep/raw/024_16x4x513x128_trial3.json",
+    "sha256": "3b72ccf7ac78881ad80e53f92b77227e1a28e71ad81945c61ae70b7fe7fcb6c6"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/024_16x4x513x128_trial3.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/024_16x4x513x128_trial3.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/024_16x4x513x128_trial3.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/024_16x4x513x128_trial3.stdout.json",
+    "sha256": "cf90df6240de683f58b30603631cf5da960a3f0aacabf7493667e87e720875f9"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/025_8x8x17x33_trial1.json",
+    "published": "evidence/run-3872/torch-sweep/raw/025_8x8x17x33_trial1.json",
+    "sha256": "8f16f51796dcf7629afbb9a0858ce737e538612f6dfe504e7adf87ef260a3876"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/025_8x8x17x33_trial1.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/025_8x8x17x33_trial1.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/025_8x8x17x33_trial1.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/025_8x8x17x33_trial1.stdout.json",
+    "sha256": "127802809f54e36d2b4c8e19b71564d7a43e9f98c395f513e9a1885d25b01737"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/026_1x1x1x1_trial6.json",
+    "published": "evidence/run-3872/torch-sweep/raw/026_1x1x1x1_trial6.json",
+    "sha256": "a01135bf0d7d8f0cb9698795e555b01fae17b8e6a0e50e08eb5b1fc07610c9e9"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/026_1x1x1x1_trial6.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/026_1x1x1x1_trial6.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/026_1x1x1x1_trial6.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/026_1x1x1x1_trial6.stdout.json",
+    "sha256": "cb68527237d4f8a47d56734f3d6a60c6798cf055117a1201a6f57f6820995462"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/027_32x8x2048x64_trial3.json",
+    "published": "evidence/run-3872/torch-sweep/raw/027_32x8x2048x64_trial3.json",
+    "sha256": "0076117ce21dbe5258da765ed79c1a0451be15cbca4d9f3b26a9098d396bee6e"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/027_32x8x2048x64_trial3.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/027_32x8x2048x64_trial3.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/027_32x8x2048x64_trial3.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/027_32x8x2048x64_trial3.stdout.json",
+    "sha256": "3fd19000e98eca4c78e21a80043390abb64e0085cf70e01e761a625a7cba1021"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/028_32x8x2048x64_trial1.json",
+    "published": "evidence/run-3872/torch-sweep/raw/028_32x8x2048x64_trial1.json",
+    "sha256": "bff8c1d5c4ffb0ecb1f5c2a7b8bc91ed2304c5b415193b14dfcb69286ae44428"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/028_32x8x2048x64_trial1.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/028_32x8x2048x64_trial1.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/028_32x8x2048x64_trial1.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/028_32x8x2048x64_trial1.stdout.json",
+    "sha256": "7ebec54499665f95c99fda2a9e2f884a8e87bf98586804dcbb8edb5f4e1784e1"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/029_16x4x513x128_trial6.json",
+    "published": "evidence/run-3872/torch-sweep/raw/029_16x4x513x128_trial6.json",
+    "sha256": "95d6f3489c58f59c72e01ebc1562ff4b75c223e7453b812d8b457ad25e871558"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/029_16x4x513x128_trial6.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/029_16x4x513x128_trial6.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/029_16x4x513x128_trial6.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/029_16x4x513x128_trial6.stdout.json",
+    "sha256": "4dd931fac304a902330dd5a9abacaa62a03415be9ed760b030fa61f73b076dc8"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/030_8x8x17x33_trial4.json",
+    "published": "evidence/run-3872/torch-sweep/raw/030_8x8x17x33_trial4.json",
+    "sha256": "9b9010fe2764b977712ae56c86b7dedbe934dcf6fe927945289e9598244521d5"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/030_8x8x17x33_trial4.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/030_8x8x17x33_trial4.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/030_8x8x17x33_trial4.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/030_8x8x17x33_trial4.stdout.json",
+    "sha256": "df1a74abb5919fcca9a95c693202f9616c64499757e6e8e663757e04b61da9d5"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/031_8x2x129x64_trial1.json",
+    "published": "evidence/run-3872/torch-sweep/raw/031_8x2x129x64_trial1.json",
+    "sha256": "0cd93cba0b2604a698c90d3e53b4175b832eb9f3e6bd3b4bce5ec81645228c87"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/031_8x2x129x64_trial1.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/031_8x2x129x64_trial1.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/031_8x2x129x64_trial1.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/031_8x2x129x64_trial1.stdout.json",
+    "sha256": "44d7e9e42cbaacaebc0f3e948ab821ddefc9152a5a92a41a43898d49f9c865ee"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/032_1x1x1x1_trial3.json",
+    "published": "evidence/run-3872/torch-sweep/raw/032_1x1x1x1_trial3.json",
+    "sha256": "8ee50a0f86296edc80eb3b95bb8a6f454f2ea83812f9fc9ee0432391232385ab"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/032_1x1x1x1_trial3.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/032_1x1x1x1_trial3.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/032_1x1x1x1_trial3.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/032_1x1x1x1_trial3.stdout.json",
+    "sha256": "ece12f29f647823403cfdc1379a5063d647ab8e4f187b202b0b420d9cebc80d5"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/033_8x8x17x33_trial5.json",
+    "published": "evidence/run-3872/torch-sweep/raw/033_8x8x17x33_trial5.json",
+    "sha256": "8a76ebcdc6c89f45536ebd58026b73a8d546995831c465f7aac275d53712c7f8"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/033_8x8x17x33_trial5.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/033_8x8x17x33_trial5.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/033_8x8x17x33_trial5.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/033_8x8x17x33_trial5.stdout.json",
+    "sha256": "6ec0aeb7b56e511e2a0c21ad68385922071ab41eda441ea0f3f9f8349fddf2c5"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/034_16x4x513x128_trial1.json",
+    "published": "evidence/run-3872/torch-sweep/raw/034_16x4x513x128_trial1.json",
+    "sha256": "0e3ae673cb615232f5893a1b14a8f2e8d204a62f3d6b85128c6c229f205dd96f"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/034_16x4x513x128_trial1.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/034_16x4x513x128_trial1.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/034_16x4x513x128_trial1.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/034_16x4x513x128_trial1.stdout.json",
+    "sha256": "8417bbefe69ef009f23768e81ffe89d7936014e84a5fb4fce10024123d2b62e8"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/035_32x8x2048x64_trial4.json",
+    "published": "evidence/run-3872/torch-sweep/raw/035_32x8x2048x64_trial4.json",
+    "sha256": "958869ab93a631a958656e1d00e110e74a92e686fee564e885db1de9845478ba"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/035_32x8x2048x64_trial4.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/035_32x8x2048x64_trial4.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/035_32x8x2048x64_trial4.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/035_32x8x2048x64_trial4.stdout.json",
+    "sha256": "d6adea57f2788d131352b162a0ec479bc4067edeb9bf17fa3c8ad1b9eff03ac4"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/036_1x1x1x1_trial2.json",
+    "published": "evidence/run-3872/torch-sweep/raw/036_1x1x1x1_trial2.json",
+    "sha256": "6081bdb70c754857e5f20abf4d264cc98cfedd7fd05048873e746fa5a85fd6db"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/036_1x1x1x1_trial2.stderr.log",
+    "published": "evidence/run-3872/torch-sweep/raw/036_1x1x1x1_trial2.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/raw/036_1x1x1x1_trial2.stdout.json",
+    "published": "evidence/run-3872/torch-sweep/raw/036_1x1x1x1_trial2.stdout.json",
+    "sha256": "c068431abdcbe311d91b142a09b731630395420f9071d72c70358033aacbb11b"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/summary.csv",
+    "published": "evidence/run-3872/torch-sweep/summary.csv",
+    "sha256": "aba0c6c0098849215974c60cf3187314844a08c9f80c73792f01753cfd417e3a"
+  },
+  {
+    "job": "3872",
+    "snapshot": "20261130T000541Z-2130155",
+    "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/trials.csv",
+    "published": "evidence/run-3872/torch-sweep/trials.csv",
+    "sha256": "f190339b7066c3384e4136e1c175d672fe78e12b19813fed91e05b764e956b61"
   }
 ]

@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "start_utc": "2026-11-30T00:06:11.568572+00:00",
+  "completed_trials": 36,
+  "tasks": [
+    {
+      "shape": [
+        8,
+        2,
+        129,
+        64
+      ],
+      "trial": 3,
+      "seed": 5003,
+      "order": 3
+    },
+    {
+      "shape": [
+        32,
+        8,
+        2048,
+        64
+      ],
+      "trial": 5,
+      "seed": 5005,
+      "order": 2
+    },
+    {
+      "shape": [
+        32,
+        8,
+        2048,
+        64
+      ],
+      "trial": 2,
+      "seed": 5002,
+      "order": 2
+    },
+    {
+      "shape": [
+        8,
+        1,
+        8192,
+        256
+      ],
+      "trial": 4,
+      "seed": 5004,
+      "order": 1
+    },
+    {
+      "shape": [
+        8,
+        8,
+        17,
+        33
+      ],
+      "trial": 3,
+      "seed": 5003,
+      "order": 3
+    },
+    {
+      "shape": [
+        8,
+        2,
+        129,
+        64
+      ],
+      "trial": 6,
+      "seed": 5006,
+      "order": 3
+    },
+    {
+      "shape": [
+        16,
+        4,
+        513,
+        128
+      ],
+      "trial": 2,
+      "seed": 5002,
+      "order": 2
+    },
+    {
+      "shape": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "trial": 4,
+      "seed": 5004,
+      "order": 1
+    },
+    {
+      "shape": [
+        8,
+        2,
+        129,
+        64
+      ],
+      "trial": 2,
+      "seed": 5002,
+      "order": 2
+    },
+    {
+      "shape": [
+        8,
+        8,
+        17,
+        33
+      ],
+      "trial": 6,
+      "seed": 5006,
+      "order": 3
+    },
+    {
+      "shape": [
+        16,
+        4,
+        513,
+        128
+      ],
+      "trial": 5,
+      "seed": 5005,
+      "order": 2
+    },
+    {
+      "shape": [
+        32,
+        8,
+        2048,
+        64
+      ],
+      "trial": 6,
+      "seed": 5006,
+      "order": 3
+    },
+    {
+      "shape": [
+        8,
+        1,
+        8192,
+        256
+      ],
+      "trial": 5,
+      "seed": 5005,
+      "order": 2
+    },
+    {
+      "shape": [
+        8,
+        1,
+        8192,
+        256
+      ],
+      "trial": 3,
+      "seed": 5003,
+      "order": 3
+    },
+    {
+      "shape": [
+        8,
+        2,
+        129,
+        64
+      ],
+      "trial": 5,
+      "seed": 5005,
+      "order": 2
+    },
+    {
+      "shape": [
+        16,
+        4,
+        513,
+        128
+      ],
+      "trial": 4,
+      "seed": 5004,
+      "order": 1
+    },
+    {
+      "shape": [
+        8,
+        1,
+        8192,
+        256
+      ],
+      "trial": 1,
+      "seed": 5001,
+      "order": 1
+    },
+    {
+      "shape": [
+        8,
+        8,
+        17,
+        33
+      ],
+      "trial": 2,
+      "seed": 5002,
+      "order": 2
+    },
+    {
+      "shape": [
+        8,
+        1,
+        8192,
+        256
+      ],
+      "trial": 6,
+      "seed": 5006,
+      "order": 3
+    },
+    {
+      "shape": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "trial": 5,
+      "seed": 5005,
+      "order": 2
+    },
+    {
+      "shape": [
+        8,
+        2,
+        129,
+        64
+      ],
+      "trial": 4,
+      "seed": 5004,
+      "order": 1
+    },
+    {
+      "shape": [
+        8,
+        1,
+        8192,
+        256
+      ],
+      "trial": 2,
+      "seed": 5002,
+      "order": 2
+    },
+    {
+      "shape": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "trial": 1,
+      "seed": 5001,
+      "order": 1
+    },
+    {
+      "shape": [
+        16,
+        4,
+        513,
+        128
+      ],
+      "trial": 3,
+      "seed": 5003,
+      "order": 3
+    },
+    {
+      "shape": [
+        8,
+        8,
+        17,
+        33
+      ],
+      "trial": 1,
+      "seed": 5001,
+      "order": 1
+    },
+    {
+      "shape": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "trial": 6,
+      "seed": 5006,
+      "order": 3
+    },
+    {
+      "shape": [
+        32,
+        8,
+        2048,
+        64
+      ],
+      "trial": 3,
+      "seed": 5003,
+      "order": 3
+    },
+    {
+      "shape": [
+        32,
+        8,
+        2048,
+        64
+      ],
+      "trial": 1,
+      "seed": 5001,
+      "order": 1
+    },
+    {
+      "shape": [
+        16,
+        4,
+        513,
+        128
+      ],
+      "trial": 6,
+      "seed": 5006,
+      "order": 3
+    },
+    {
+      "shape": [
+        8,
+        8,
+        17,
+        33
+      ],
+      "trial": 4,
+      "seed": 5004,
+      "order": 1
+    },
+    {
+      "shape": [
+        8,
+        2,
+        129,
+        64
+      ],
+      "trial": 1,
+      "seed": 5001,
+      "order": 1
+    },
+    {
+      "shape": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "trial": 3,
+      "seed": 5003,
+      "order": 3
+    },
+    {
+      "shape": [
+        8,
+        8,
+        17,
+        33
+      ],
+      "trial": 5,
+      "seed": 5005,
+      "order": 2
+    },
+    {
+      "shape": [
+        16,
+        4,
+        513,
+        128
+      ],
+      "trial": 1,
+      "seed": 5001,
+      "order": 1
+    },
+    {
+      "shape": [
+        32,
+        8,
+        2048,
+        64
+      ],
+      "trial": 4,
+      "seed": 5004,
+      "order": 1
+    },
+    {
+      "shape": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "trial": 2,
+      "seed": 5002,
+      "order": 2
+    }
+  ],
+  "iterations": 20,
+  "library": "/nfs/cook-home/ankitpanda/gpu-projects/WarpKV/runs/20261130T000541Z-2130155/build-torch/libwarpkv_cuda.so",
+  "library_sha256": "ee560d0752686572bac714c597a933986eb3d796be52895312214dd917042b54",
+  "backends": [
+    "warpkv_eager",
+    "warpkv_preallocated",
+    "torch_sdpa_math"
+  ],
+  "warmups": 5,
+  "reference": "CPU FP64 dot product, stable softmax and weighted sum on exact original FP32 data",
+  "timing": "CUDA events include inter-launch GPU idle gaps; host-wall loop+end synchronization also reported; prepared inputs",
+  "allocation": "eager WarpKV and SDPA allocate outputs per call; preallocated WarpKV reuses output/scratch; internal SDPA allocations included",
+  "baseline": "FP32 SDPA MATH explicitly selected, TF32 off, dropout=0, is_causal=False; native enable_gqa for shared KV",
+  "preparation": "CPU generation/reference excluded; dense H2D transfers and GPU page packing timed separately with synchronization",
+  "end_utc": "2026-11-30T00:07:58.304218+00:00"
+}

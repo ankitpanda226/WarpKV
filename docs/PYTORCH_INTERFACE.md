@@ -1,9 +1,9 @@
 # PyTorch eager interface and matched SDPA math experiment
 
 Status: the eager tensor adapter, CUDA C ABI, shared-kernel refactor and benchmark
-are implemented locally. GPU compilation, current-stream execution and framework
-measurements are pending the dedicated COOK job. Published job 3837 remains the
-latest validated implementation until that run passes.
+are implemented locally. GPU compilation, current-stream execution and framework measurements were
+subsequently validated by job 3872. All 22 checks and all 36 worker trials
+passed; see RUN_3872.md for audited timing and preparation costs.
 
 ## Interface
 
@@ -127,7 +127,7 @@ tests using locally installed CPU Torch 2.2.2, plus framework-independent runner
 fixtures for shapes, precision/backend settings, rotation, aggregation and failed
 process/timeout evidence. The local Torch version lacks the modern SDPA selector;
 those CPU tests do not claim to execute the CUDA bridge or SDPA benchmark.
-The dedicated remote module and its actual runtime APIs remain to be checked.
+Job 3872 subsequently validated the remote module and its runtime APIs.
 
 Current official API references consulted:
 
@@ -136,4 +136,5 @@ Current official API references consulted:
 - https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html
 
 Version-specific 2.13 documentation could not be retrieved in this session;
-compatibility with the installed COOK 2.13 module must be established by the run.
+compatibility with the installed COOK 2.13.0+cu126 module was subsequently
+established by job 3872.

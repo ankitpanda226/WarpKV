@@ -1,5 +1,16 @@
 # Validation status — November 29, 2026
 
+## Eager PyTorch interface verified — job 3872
+
+All 22 tests passed on T4 with Torch 2.13.0+cu126, including native CUDA cases
+and the adapter/side-stream group. All 25 source hashes, 36 worker processes,
+108 samples and 18 recomputed summaries matched. Maximum timed-path error was
+2.98023224e-8. Prepared-call geometric-mean speedups versus explicit FP32 SDPA
+MATH were 2.01635× eager and 2.39781× preallocated. Cold packing medians were
+26.729–28.253 ms and excluded from those comparisons. See RUN_3872.md for all
+baseline, allocation and preparation limits. No fused-backend or model-level
+speedup is claimed.
+
 ## Eager PyTorch adapter prepared
 
 A Torch-independent CUDA shared library reuses the standalone attention kernels.

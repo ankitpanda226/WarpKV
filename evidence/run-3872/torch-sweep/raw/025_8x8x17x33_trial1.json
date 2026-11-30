@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/nfs/opt/modules/software/pytorch-r580/2.13-cu126/bin/python3",
+    "/nfs/cook-home/ankitpanda/gpu-projects/WarpKV/runs/20261130T000541Z-2130155/scripts/torch_benchmark.py",
+    "--trial",
+    "8",
+    "8",
+    "17",
+    "33",
+    "--seed",
+    "5001",
+    "--iterations",
+    "20",
+    "--order",
+    "1"
+  ],
+  "returncode": 0
+}

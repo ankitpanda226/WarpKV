@@ -3,8 +3,9 @@
 CUDA C++ paged decode attention with online stable softmax and Split-KV reduction.
 
 **Status:** MHA/GQA/MQA decode, memory checks, repeated benchmarks and a fixed
-split selector are GPU-validated on GTX 1080 Ti. Framework integrations and
-further kernel optimization remain in progress.
+split selector are GPU-validated on GTX 1080 Ti. The eager PyTorch adapter and
+matched FP32 SDPA math comparison are validated on T4; further optimization
+and deeper framework integration remain in progress.
 
 ## Implemented
 
@@ -135,13 +136,41 @@ GQA-over-MHA speedup is claimed. CSV schema 2 records KV heads and K+V bytes.
 [Summary CSV](evidence/run-3837/gqa-sweep/summary.csv) ·
 [Raw trial evidence](evidence/run-3837/gqa-sweep/raw)
 
-## Next work
+## Eager PyTorch tensor interface
 
-An eager PyTorch tensor adapter and matched FP32 SDPA math benchmark are
-implemented locally. Their CUDA bridge and framework measurements are pending
-GPU validation. A separate `scripts/cook.sh torch t4` job uses COOK's installed
-Torch module and retests the standalone kernels. See
-[PyTorch interface and comparison protocol](docs/PYTORCH_INTERFACE.md).
+The adapter uses Torch-owned tensors and the current CUDA stream through a
+small CUDA C ABI; it supports optional output/scratch reuse. Job 3872 passed
+**22/22 checks**, including native CUDA, adapter and non-default-stream cases.
+All **36 processes / 108 samples** in the six-workload comparison were audited
+with PyTorch 2.13.0+cu126 on T4. Maximum timed-path error was 2.98e-8.
+
+Against explicitly selected **FP32 SDPA MATH**, prepared-cache call speedups
+were **2.02× eager** and **2.40× preallocated** by equal-shape geometric mean.
+Both WarpKV paths had lower recorded medians on all six shapes; this is not a
+confidence statement, and the long-MQA ratios were only 1.037–1.053×. Allocation
+policies are separate labels, and CUDA-event intervals include host-launch gaps.
+
+Cold page-packing medians were **26.7–28.3 ms**, measured separately and excluded
+from those call timings. Input transfer, allocation and first-use costs are
+recorded. Packing is not amortized by an end-to-end model benchmark; cache
+append/eviction is still absent. The comparator is SDPA MATH, not automatic or
+fused-backend selection. No broader PyTorch or model-level speedup is claimed.
+
+```python
+from warpkv_torch import pack_kv, paged_decode
+cache = pack_kv(key, value)  # Dense FP32 [KV heads,tokens,dim] CUDA inputs.
+output = paged_decode(query, cache)  # Contiguous FP32 [query heads,dim].
+```
+
+Add `python/` to PYTHONPATH and build the optional CUDA bridge; see the
+[interface/build guide](docs/PYTORCH_INTERFACE.md). It is an eager inference
+adapter, without autograd or registered/compiled operator support.
+
+[Matched comparison report](docs/RUN_3872.md) ·
+[Summary CSV](evidence/run-3872/torch-sweep/summary.csv) ·
+[Raw worker records](evidence/run-3872/torch-sweep/raw)
+
+## Next work
 
 Broaden split-selection evaluation across GPUs and fresh shapes. Cache
 append/eviction, FP16, INT8/INT4 quantization, registered/autograd framework operators, Triton and
