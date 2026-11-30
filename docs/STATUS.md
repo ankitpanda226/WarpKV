@@ -1,5 +1,16 @@
 # Validation status — November 29, 2026
 
+## Eager PyTorch adapter prepared
+
+A Torch-independent CUDA shared library reuses the standalone attention kernels.
+The eager Python tensor interface supports MHA/GQA/MQA, current-stream launches,
+allocator lifetime recording and optional output/scratch reuse. A dedicated
+Torch-module Slurm job retests the native path and compares eager/preallocated
+WarpKV with matched FP32 SDPA MATH: 36 processes / 108 samples on six workloads.
+All five local CPU groups pass, including real CPU Torch layout/contract checks
+and runner fixtures. Native bridge compilation, Torch GPU behavior and all new
+framework measurements remain pending. See PYTORCH_INTERFACE.md.
+
 ## GQA/MQA verified — job 3837
 
 All 19 tests and both memchecks passed on GTX 1080 Ti. All 16 source hashes,

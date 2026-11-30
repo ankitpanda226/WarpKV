@@ -26,7 +26,8 @@ exec bash -c "$*"
     sbatch = binaries / 'sbatch'
     sbatch.write_text('''#!/usr/bin/env bash
 set -euo pipefail
-test -f cook.sbatch
+test -f "${@: -1}"
+printf 'Batch script: %s\\n' "${@: -1}"
 test -f kernels/main.cu
 printf 'Submitted batch job 12345\\n'
 ''')
@@ -61,10 +62,17 @@ printf 'Submitted batch job 12345\\n'
     if fetched.returncode:
         raise RuntimeError(fetched.stdout + fetched.stderr)
     assert (local / 'results/remote' / snapshot.name / 'results/cook-12345/benchmark.csv').read_text() == 'synthetic workflow fixture only'
+    torch_job=run('torch','t4')
+    assert torch_job.returncode==0,torch_job.stdout+torch_job.stderr
+    assert 'Batch script: torch.sbatch' in torch_job.stdout
+    assert 'Batch script: cook.sbatch' in submitted.stdout
+    assert run('torch','bad;partition').returncode==2
     assert run('submit', 'bad;partition').returncode == 2
     guard_env = dict(env)
     guard_env.pop('SLURM_JOB_ID', None)
     guard = subprocess.run(['bash', str(local / 'cook.sbatch')], env=guard_env,
                            capture_output=True, text=True)
     assert guard.returncode != 0 and 'Submit via sbatch' in guard.stderr
+    torch_guard=subprocess.run(['bash',str(local/'torch.sbatch')],env=guard_env,capture_output=True,text=True)
+    assert torch_guard.returncode!=0 and 'Submit via sbatch' in torch_guard.stderr
 print('COOK sync/snapshot/submit/fetch, path quoting, partition validation and allocation guard passed')

@@ -19,21 +19,25 @@ case "$ACTION" in
     rsync -az -e "$RSH" --exclude='.git/' --exclude='build*/' --exclude='results/' --exclude='runs/' --exclude='__pycache__/' --exclude='*.pyc' \
       "$ROOT/" "cook-gpu:$REMOTE/"
     ;;
-  submit)
-    PARTITION=${2:-gtx}
+  submit|torch)
+    DEFAULT_PARTITION=gtx
+    BATCH=cook.sbatch
+    if [[ "$ACTION" == torch ]]; then DEFAULT_PARTITION=t4; BATCH=torch.sbatch; fi
+    PARTITION=${2:-$DEFAULT_PARTITION}
     [[ "$PARTITION" =~ ^[a-zA-Z0-9_-]+$ ]] || { echo 'Invalid partition' >&2; exit 2; }
     bash "$0" sync
     # Freeze a separate source snapshot before queueing. Subsequent syncs cannot alter it.
-    "${SSH[@]}" bash -s -- "$REMOTE" "$PARTITION" <<'REMOTE_SCRIPT'
+    "${SSH[@]}" bash -s -- "$REMOTE" "$PARTITION" "$BATCH" <<'REMOTE_SCRIPT'
 set -euo pipefail
 project=$1
 partition=$2
+batch=$3
 run="$project/runs/$(date -u +%Y%m%dT%H%M%SZ)-$$"
 mkdir -p "$run"
 tar -C "$project" --exclude='./runs' --exclude='./results' --exclude='./build*' --exclude='__pycache__' --exclude='*.pyc' -cf - . | tar -C "$run" -xf -
 cd "$run"
 echo "Source snapshot: $PWD"
-sbatch --partition="$partition" cook.sbatch
+sbatch --partition="$partition" "$batch"
 REMOTE_SCRIPT
     ;;
   status) "${SSH[@]}" 'squeue -u "$(id -un)"; sacct -S today --format=JobID,JobName,State,Elapsed,ExitCode' ;;
@@ -41,5 +45,5 @@ REMOTE_SCRIPT
     mkdir -p "$ROOT/results/remote"
     rsync -az -e "$RSH" --exclude='build*/' "cook-gpu:$REMOTE/runs/" "$ROOT/results/remote/"
     ;;
-  *) echo 'Usage: scripts/cook.sh {inspect|sync|submit [partition]|status|fetch}'; exit 2 ;;
+  *) echo 'Usage: scripts/cook.sh {inspect|sync|submit [partition]|torch [partition]|status|fetch}'; exit 2 ;;
 esac

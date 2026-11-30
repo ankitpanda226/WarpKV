@@ -137,8 +137,14 @@ GQA-over-MHA speedup is claimed. CSV schema 2 records KV heads and K+V bytes.
 
 ## Next work
 
+An eager PyTorch tensor adapter and matched FP32 SDPA math benchmark are
+implemented locally. Their CUDA bridge and framework measurements are pending
+GPU validation. A separate `scripts/cook.sh torch t4` job uses COOK's installed
+Torch module and retests the standalone kernels. See
+[PyTorch interface and comparison protocol](docs/PYTORCH_INTERFACE.md).
+
 Broaden split-selection evaluation across GPUs and fresh shapes. Cache
-append/eviction, FP16, INT8/INT4 quantization, PyTorch bindings, Triton and
+append/eviction, FP16, INT8/INT4 quantization, registered/autograd framework operators, Triton and
 prefill attention are not implemented.
 
 Related projects: [TensorForge](https://github.com/ankitpanda226/TensorForge) ·
