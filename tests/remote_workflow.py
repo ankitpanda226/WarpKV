@@ -73,6 +73,10 @@ printf 'Submitted batch job 12345\\n'
     assert fused_job.returncode==0,fused_job.stdout+fused_job.stderr
     assert 'Batch script: fused-append.sbatch' in fused_job.stdout
     assert run('fused','bad;partition').returncode==2
+    sanitized=run('sanitize','t4')
+    assert sanitized.returncode==0,sanitized.stdout+sanitized.stderr
+    assert 'Batch script: sanitizer.sbatch' in sanitized.stdout
+    assert run('sanitize','bad;partition').returncode==2
     assert 'Batch script: cook.sbatch' in submitted.stdout
     assert run('torch','bad;partition').returncode==2
     assert run('submit', 'bad;partition').returncode == 2
@@ -87,4 +91,6 @@ printf 'Submitted batch job 12345\\n'
     assert append_guard.returncode!=0 and 'Submit via sbatch' in append_guard.stderr
     fused_guard=subprocess.run(['bash',str(local/'fused-append.sbatch')],env=guard_env,capture_output=True,text=True)
     assert fused_guard.returncode!=0 and 'Submit via sbatch' in fused_guard.stderr
+    sanitizer_guard=subprocess.run(['bash',str(local/'sanitizer.sbatch')],env=guard_env,capture_output=True,text=True)
+    assert sanitizer_guard.returncode!=0 and 'Submit via sbatch' in sanitizer_guard.stderr
 print('COOK sync/snapshot/submit/fetch, path quoting, partition validation and allocation guard passed')

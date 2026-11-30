@@ -19,12 +19,13 @@ case "$ACTION" in
     rsync -az -e "$RSH" --exclude='.git/' --exclude='build*/' --exclude='results/' --exclude='runs/' --exclude='__pycache__/' --exclude='*.pyc' \
       "$ROOT/" "cook-gpu:$REMOTE/"
     ;;
-  submit|torch|append|fused)
+  submit|torch|append|fused|sanitize)
     DEFAULT_PARTITION=gtx
     BATCH=cook.sbatch
     if [[ "$ACTION" == torch ]]; then DEFAULT_PARTITION=t4; BATCH=torch.sbatch; fi
     if [[ "$ACTION" == append ]]; then DEFAULT_PARTITION=t4; BATCH=append.sbatch; fi
     if [[ "$ACTION" == fused ]]; then DEFAULT_PARTITION=t4; BATCH=fused-append.sbatch; fi
+    if [[ "$ACTION" == sanitize ]]; then DEFAULT_PARTITION=t4; BATCH=sanitizer.sbatch; fi
     PARTITION=${2:-$DEFAULT_PARTITION}
     [[ "$PARTITION" =~ ^[a-zA-Z0-9_-]+$ ]] || { echo 'Invalid partition' >&2; exit 2; }
     bash "$0" sync
@@ -47,5 +48,5 @@ REMOTE_SCRIPT
     mkdir -p "$ROOT/results/remote"
     rsync -az -e "$RSH" --exclude='build*/' "cook-gpu:$REMOTE/runs/" "$ROOT/results/remote/"
     ;;
-  *) echo 'Usage: scripts/cook.sh {inspect|sync|submit [partition]|torch [partition]|append [partition]|fused [partition]|status|fetch}'; exit 2 ;;
+  *) echo 'Usage: scripts/cook.sh {inspect|sync|submit [partition]|torch [partition]|append [partition]|fused [partition]|sanitize [partition]|status|fetch}'; exit 2 ;;
 esac

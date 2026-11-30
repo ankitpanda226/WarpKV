@@ -1,0 +1,30 @@
+{
+  "tool": "memcheck",
+  "case": "append",
+  "command": [
+    "/nfs/cook-home/ankitpanda/.local/opt/cook-gpu-tools/cuda-12.6.3/cuda_sanitizer_api-linux-x86_64-12.6.77-archive/compute-sanitizer/compute-sanitizer",
+    "--tool",
+    "memcheck",
+    "--error-exitcode",
+    "99",
+    "--log-file",
+    "/nfs/cook-home/ankitpanda/gpu-projects/WarpKV/runs/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/memcheck-append.tool.log",
+    "/nfs/opt/modules/software/pytorch-r580/2.13-cu126/bin/python3",
+    "/nfs/cook-home/ankitpanda/gpu-projects/WarpKV/runs/20261130T033424Z-2138554/tests/sanitizer_probe.py",
+    "--case",
+    "append"
+  ],
+  "status": "complete",
+  "returncode": 0,
+  "probe": {
+    "case": "append",
+    "append_calls": 12,
+    "decode_calls": 20,
+    "max_abs_error": 5.960464477539063e-08,
+    "roundtrip_checks": 4,
+    "status": "passed",
+    "torch": "2.13.0+cu126",
+    "cuda": "12.6",
+    "device": "Tesla T4"
+  }
+}

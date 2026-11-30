@@ -214,3 +214,19 @@ full-model speedups. All three paths were measured in the same fresh allocation.
 
 [Fused append API and protocol](docs/FUSED_APPEND.md) ·
 [Audited report](docs/RUN_3915.md) · [Comparison CSV](docs/RUN_3915_COMPARISON.csv)
+
+## Bridge and fused append sanitizer validation
+
+Job **3925** passed **25 regression checks** and **eight unfiltered sanitizer
+processes** on T4 with Compute Sanitizer 2024.3.0.0. Both bridge and append probes
+reported **zero memcheck/initcheck/synccheck errors** and **zero racecheck hazards,
+errors or warnings**. Verified probe records include 48 appends, 160 decodes and
+32 exact K/V roundtrips; maximum attention error was **5.96e-8**.
+
+Coverage includes reserved pages, empty split partitions, strided/broadcast
+inputs, full capacity and explicit stream handoffs. These are selected-case tool
+results; racecheck does not prove global-memory or cross-stream race freedom.
+No instrumented timing or new speedup claim is made.
+
+[Sanitizer protocol and command](docs/SANITIZER_VALIDATION.md) ·
+[Audited report](docs/RUN_3925.md) · [Eight-run summary](docs/RUN_3925_SUMMARY.csv)

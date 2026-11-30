@@ -3260,5 +3260,362 @@
     "source": "results/remote/20261130T025722Z-2136675/results/cook-3915/torch-environment.json",
     "published": "evidence/run-3915/torch-environment.json",
     "sha256": "edbbd2f0b92816464af55e06a428fd227037bff25d2555b684f6a566ee2791e8"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/bridge-libraries.txt",
+    "published": "evidence/run-3925/bridge-libraries.txt",
+    "sha256": "738513ba76dcd3a6bc89338912e6a89f9e96937253ba30434dec32ee42e2da13"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/bridge-sha256.txt",
+    "published": "evidence/run-3925/bridge-sha256.txt",
+    "sha256": "590362c6aa0485fe6717e6da28cecc797b05ec0f1e6e1069c1b25edda6a6b04d"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/build.txt",
+    "published": "evidence/run-3925/build.txt",
+    "sha256": "fcf0a5c3e5dc67fecc7401f3b1c717368454ef5d0961b079f7a15bb115e13971"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/configure.txt",
+    "published": "evidence/run-3925/configure.txt",
+    "sha256": "594553edd696041528ad13d209c96edc63cc67a5f45aae33a1d7fefce26b2991"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/end-utc.txt",
+    "published": "evidence/run-3925/end-utc.txt",
+    "sha256": "f63145cef476e59610d37d590908aac20e32c02ebf88e6543613883d40b716b0"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/exit-code.txt",
+    "published": "evidence/run-3925/exit-code.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/gpus.txt",
+    "published": "evidence/run-3925/gpus.txt",
+    "sha256": "724d39047aa7d49c291858b2b53cd51dce994750366cd6baf59b5addb045b294"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/modules.txt",
+    "published": "evidence/run-3925/modules.txt",
+    "sha256": "e3bd1e17e89e56a096ef84f291c3ed621c243a9a11bc2e7fe0cef86e865a2625"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/nvcc.txt",
+    "published": "evidence/run-3925/nvcc.txt",
+    "sha256": "d039bce5999cd136f7ea930eee0408e108a8887b3ae7b0050de6071f20cd9817"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/run.log",
+    "published": "evidence/run-3925/run.log",
+    "sha256": "9de6f29bbb4c63e6ecd3b4d8362ae3c6c1f137936bf5e20a5a36061407513452"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-help.txt",
+    "published": "evidence/run-3925/sanitizer-help.txt",
+    "sha256": "b3b1a7cfa8c3d9f454faffa89555c3c429d759aa56661f94817d4915109ec097"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-path.txt",
+    "published": "evidence/run-3925/sanitizer-path.txt",
+    "sha256": "8b214fd463a524b4765aabb30baa9db0ca805ce7f46dc7cf5fc93071a37e28b0"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-progress.txt",
+    "published": "evidence/run-3925/sanitizer-progress.txt",
+    "sha256": "ed0800c7dcd33eac918119bb62a3cd27efbc108bc97f0ad428cd8bc2543fd87d"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/initcheck-append.json",
+    "published": "evidence/run-3925/sanitizer-suite/initcheck-append.json",
+    "sha256": "2f5e08d5aeb67fc594c11ad3e6e8bb4162b822654c408310b591d23091f3e3c5"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/initcheck-append.stderr.log",
+    "published": "evidence/run-3925/sanitizer-suite/initcheck-append.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/initcheck-append.stdout.log",
+    "published": "evidence/run-3925/sanitizer-suite/initcheck-append.stdout.log",
+    "sha256": "256cb34d8e56f31fec5aa4ac14499c11443cf13bc97e9c6f51725efc638c029f"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/initcheck-append.tool.log",
+    "published": "evidence/run-3925/sanitizer-suite/initcheck-append.tool.log",
+    "sha256": "a9d061cee538182f762e132abeea7bac7bddb844338f25751bbbb043f242c425"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/initcheck-bridge.json",
+    "published": "evidence/run-3925/sanitizer-suite/initcheck-bridge.json",
+    "sha256": "46ef7619d2cd4d6723b302b52b825897c3e08d6e92ad9cef945a2e407f802cc2"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/initcheck-bridge.stderr.log",
+    "published": "evidence/run-3925/sanitizer-suite/initcheck-bridge.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/initcheck-bridge.stdout.log",
+    "published": "evidence/run-3925/sanitizer-suite/initcheck-bridge.stdout.log",
+    "sha256": "c828094b2d2f9ca7089d1687da6a8f265753bf9773d1cba33072d3c920f7defe"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/initcheck-bridge.tool.log",
+    "published": "evidence/run-3925/sanitizer-suite/initcheck-bridge.tool.log",
+    "sha256": "a9d061cee538182f762e132abeea7bac7bddb844338f25751bbbb043f242c425"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/manifest.json",
+    "published": "evidence/run-3925/sanitizer-suite/manifest.json",
+    "sha256": "50c852c6b0e37d297df2a2d95525f88ab48fc866d8b9d089c25cb77b6f819b2a"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/memcheck-append.json",
+    "published": "evidence/run-3925/sanitizer-suite/memcheck-append.json",
+    "sha256": "c610e01427d3c041085319c7054c7279a9878b0befddc6bc1c189de965da6713"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/memcheck-append.stderr.log",
+    "published": "evidence/run-3925/sanitizer-suite/memcheck-append.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/memcheck-append.stdout.log",
+    "published": "evidence/run-3925/sanitizer-suite/memcheck-append.stdout.log",
+    "sha256": "256cb34d8e56f31fec5aa4ac14499c11443cf13bc97e9c6f51725efc638c029f"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/memcheck-append.tool.log",
+    "published": "evidence/run-3925/sanitizer-suite/memcheck-append.tool.log",
+    "sha256": "a9d061cee538182f762e132abeea7bac7bddb844338f25751bbbb043f242c425"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/memcheck-bridge.json",
+    "published": "evidence/run-3925/sanitizer-suite/memcheck-bridge.json",
+    "sha256": "b9ba3891316abc3a2a16bb36ef49cb56b62c02a6da8408c171488280fbbf79ba"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/memcheck-bridge.stderr.log",
+    "published": "evidence/run-3925/sanitizer-suite/memcheck-bridge.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/memcheck-bridge.stdout.log",
+    "published": "evidence/run-3925/sanitizer-suite/memcheck-bridge.stdout.log",
+    "sha256": "c828094b2d2f9ca7089d1687da6a8f265753bf9773d1cba33072d3c920f7defe"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/memcheck-bridge.tool.log",
+    "published": "evidence/run-3925/sanitizer-suite/memcheck-bridge.tool.log",
+    "sha256": "a9d061cee538182f762e132abeea7bac7bddb844338f25751bbbb043f242c425"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/racecheck-append.json",
+    "published": "evidence/run-3925/sanitizer-suite/racecheck-append.json",
+    "sha256": "9cabdf5eada721cacf2ec67cc074de7410544cdc72da7d2d3411704a559aa47c"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/racecheck-append.stderr.log",
+    "published": "evidence/run-3925/sanitizer-suite/racecheck-append.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/racecheck-append.stdout.log",
+    "published": "evidence/run-3925/sanitizer-suite/racecheck-append.stdout.log",
+    "sha256": "256cb34d8e56f31fec5aa4ac14499c11443cf13bc97e9c6f51725efc638c029f"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/racecheck-append.tool.log",
+    "published": "evidence/run-3925/sanitizer-suite/racecheck-append.tool.log",
+    "sha256": "91dbb142f8feb8786cd6fde6ac035e816b67db14e4b7b400a01386ec106b75c4"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/racecheck-bridge.json",
+    "published": "evidence/run-3925/sanitizer-suite/racecheck-bridge.json",
+    "sha256": "8aab0a9603c88b63388846598eff22a6ba34ebc3945fba793aa673a56986a16b"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/racecheck-bridge.stderr.log",
+    "published": "evidence/run-3925/sanitizer-suite/racecheck-bridge.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/racecheck-bridge.stdout.log",
+    "published": "evidence/run-3925/sanitizer-suite/racecheck-bridge.stdout.log",
+    "sha256": "c828094b2d2f9ca7089d1687da6a8f265753bf9773d1cba33072d3c920f7defe"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/racecheck-bridge.tool.log",
+    "published": "evidence/run-3925/sanitizer-suite/racecheck-bridge.tool.log",
+    "sha256": "91dbb142f8feb8786cd6fde6ac035e816b67db14e4b7b400a01386ec106b75c4"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/synccheck-append.json",
+    "published": "evidence/run-3925/sanitizer-suite/synccheck-append.json",
+    "sha256": "626d49ead807c9633b55d6600498f2ab3dea974871ccb259ea2c6f341023be9d"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/synccheck-append.stderr.log",
+    "published": "evidence/run-3925/sanitizer-suite/synccheck-append.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/synccheck-append.stdout.log",
+    "published": "evidence/run-3925/sanitizer-suite/synccheck-append.stdout.log",
+    "sha256": "256cb34d8e56f31fec5aa4ac14499c11443cf13bc97e9c6f51725efc638c029f"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/synccheck-append.tool.log",
+    "published": "evidence/run-3925/sanitizer-suite/synccheck-append.tool.log",
+    "sha256": "a9d061cee538182f762e132abeea7bac7bddb844338f25751bbbb043f242c425"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/synccheck-bridge.json",
+    "published": "evidence/run-3925/sanitizer-suite/synccheck-bridge.json",
+    "sha256": "0c841adf7d94b8b843ff0a8a17115f68877f0f3e2624fa37ae2a9a03fc4f7db2"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/synccheck-bridge.stderr.log",
+    "published": "evidence/run-3925/sanitizer-suite/synccheck-bridge.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/synccheck-bridge.stdout.log",
+    "published": "evidence/run-3925/sanitizer-suite/synccheck-bridge.stdout.log",
+    "sha256": "c828094b2d2f9ca7089d1687da6a8f265753bf9773d1cba33072d3c920f7defe"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-suite/synccheck-bridge.tool.log",
+    "published": "evidence/run-3925/sanitizer-suite/synccheck-bridge.tool.log",
+    "sha256": "a9d061cee538182f762e132abeea7bac7bddb844338f25751bbbb043f242c425"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/sanitizer-version.txt",
+    "published": "evidence/run-3925/sanitizer-version.txt",
+    "sha256": "f0b2c7bccd4126bbb975322ce15b8f02c79e8f99e46510b3dc01e48450e3741e"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/source-sha256.txt",
+    "published": "evidence/run-3925/source-sha256.txt",
+    "sha256": "e54ee97f381eb662af4484e00f611f00ff0489443634d2d81f7563896d8b6884"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/start-utc.txt",
+    "published": "evidence/run-3925/start-utc.txt",
+    "sha256": "61d19959cb93f774e4b41a0fdd283698c115477f492e9f2e4f783cb1cc9f8ee6"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/tests.txt",
+    "published": "evidence/run-3925/tests.txt",
+    "sha256": "5ae1d69094a4684a40bdb42fe90700a567fcc5a29e9892ba746d3617e5ab6fda"
+  },
+  {
+    "job": "3925",
+    "snapshot": "20261130T033424Z-2138554",
+    "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/torch-environment.json",
+    "published": "evidence/run-3925/torch-environment.json",
+    "sha256": "edbbd2f0b92816464af55e06a428fd227037bff25d2555b684f6a566ee2791e8"
   }
 ]

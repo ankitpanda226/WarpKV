@@ -1,5 +1,27 @@
 # Validation status — November 29, 2026
 
+## Bridge / fused append sanitizer validation verified — job 3925
+
+All 25 regression checks and all eight unfiltered sanitizer processes passed on
+T4 / Torch 2.13.0+cu126 / Compute Sanitizer 2024.3.0.0. All 35 source hashes matched.
+Memcheck, initcheck and synccheck each reported zero errors for both probes;
+racecheck reported zero hazards, errors and warnings. Probe records verified
+48 append calls, 160 decodes and 32 exact K/V roundtrips, with maximum attention
+error 5.96046448e-8. No performance measurements were made. These are scoped tool
+results, not proof of global/cross-stream race freedom. See RUN_3925.md.
+
+## Bridge and fused append sanitizer job prepared — GPU validation pending
+
+A separate sanitizer.sbatch rebuilds with line information and runs the full
+25-check regression suite, followed by two compact probes under memcheck,
+initcheck, racecheck and synccheck (eight instrumented processes). No kernel
+filters, suppression files, forced blocking launches or benchmark timing are used.
+Probes check reserved-page decode, empty split partitions, chunked strided append,
+broadcast/full capacity and explicit stream handoffs. The runner requires clean
+tool summaries and successful numerical/layout checks; failures retain evidence.
+All seven local CPU CTest groups pass. Actual GPU/tool compatibility and sanitizer
+results remain pending. See SANITIZER_VALIDATION.md for scope and run instructions.
+
 ## Fused CUDA append verified — job 3915
 
 All 24 tests, 18 worker processes and 1188 growing-prefix oracle checks passed
