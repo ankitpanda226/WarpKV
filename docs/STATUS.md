@@ -1,5 +1,28 @@
 # Validation status — November 29, 2026
 
+## Fused CUDA append verified — job 3915
+
+All 24 tests, 18 worker processes and 1188 growing-prefix oracle checks passed
+on T4 / Torch 2.13.0+cu126. All 31 source hashes matched, and all 54 path samples
+were audited. Maximum recorded absolute error was 4.47034836e-8. CUDA append
+plus decode had lower times than Torch append and repack in every paired worker.
+Ratios of medians were 1.135–2.300× versus Torch append and 1.276–2.161× versus
+repack across three shapes. These are synchronized 33-step sequence times,
+with variation, resident inputs and initial preparation excluded; they are not
+isolated append-kernel or full-model speedups. See RUN_3915.md.
+
+## Fused CUDA append prepared — GPU validation pending
+
+An explicit backend='cuda' now copies incoming K/V rows in one CUDA launch,
+using the existing page table and independent source tensor strides. The default
+Torch backend remains unchanged. ABI 3 adds the native append entry point.
+All six local CPU groups pass, including three-path benchmark protocol checks.
+A new GPU group covers strided/broadcast inputs, page boundaries, capacity,
+queued side-stream decodes and explicit producer/consumer stream waits.
+fused-append.sbatch prepares 24 checks and a fresh three-path study using the
+same shapes/seeds as job 3913. No fused correctness or speedup claim is made
+until the fetched run is audited. See FUSED_APPEND.md.
+
 ## Incremental cache append verified — job 3913
 
 All 22 CTest checks and all 18 worker processes passed on T4 / Torch 2.13.0+cu126.

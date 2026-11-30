@@ -1,0 +1,1 @@
+["/nfs/opt/modules/software/pytorch-r580/2.13-cu126/bin/python3", "/nfs/cook-home/ankitpanda/gpu-projects/WarpKV/runs/20261130T025722Z-2136675/scripts/append_benchmark.py", "--worker", "8", "1", "2048", "256", "--trial", "0", "--fused"]

@@ -67,9 +67,11 @@ def empty_kv_cache(kv_heads,dim,capacity,device="cpu"):
     return _PagedKV(k,torch.zeros_like(k),table,0,kv_heads,dim,capacity)
 
 @torch.no_grad()
-def append_kv_(cache,key,value):
+def append_kv_(cache,key,value,backend='torch'):
     """Append [KV heads,new tokens,dim] in place; return the same cache.
 
+    backend='torch' preserves the validated indexing implementation. Explicit
+    backend='cuda' uses one fused K/V copy kernel and requires the ABI 3 bridge.
     Storage/table pointers stay fixed. Calls and decode must be serialized;
     cross-stream dependencies are the caller's responsibility. Metadata advances
     after enqueue, without a device synchronization. This is not a branching cache.
@@ -82,11 +84,24 @@ def append_kv_(cache,key,value):
     if key.device!=cache._k.device or value.device!=cache._k.device:raise ValueError("append tensors and cache must be on the same device")
     count=key.shape[1]
     if count<1 or cache.tokens+count>cache.capacity:raise ValueError("append exceeds capacity or is empty")
+    if backend not in ('torch','cuda'):raise ValueError("append backend must be torch or cuda")
+    if backend=='cuda' and key.device.type!='cuda':raise ValueError("CUDA append requires CUDA tensors")
     # Validate every contract before touching storage; select only new token rows.
-    positions=torch.arange(cache.tokens,cache.tokens+count,device=key.device)
-    rows=(cache._table[:,positions//16].long()*16+positions%16).flatten()
-    cache._k.view(-1,cache.dim).index_copy_(0,rows,key.reshape(-1,cache.dim))
-    cache._v.view(-1,cache.dim).index_copy_(0,rows,value.reshape(-1,cache.dim))
+    if backend=='cuda':
+        lib=_library();error=ctypes.create_string_buffer(1024)
+        with torch.cuda.device(key.device):
+            stream=torch.cuda.current_stream(key.device)
+            tensors=(key,value,cache._k,cache._v,cache._table)
+            status=lib.warpkv_append_cuda(*[ctypes.c_void_p(t.data_ptr()) for t in tensors],
+                cache.kv_heads,cache.tokens,count,cache.dim,cache._table.shape[1],cache.capacity,
+                key.device.index,*key.stride(),*value.stride(),
+                ctypes.c_void_p(stream.cuda_stream),error,len(error))
+            if status:raise RuntimeError('WarpKV CUDA append: '+error.value.decode(errors='replace'))
+    else:
+        positions=torch.arange(cache.tokens,cache.tokens+count,device=key.device)
+        rows=(cache._table[:,positions//16].long()*16+positions%16).flatten()
+        cache._k.view(-1,cache.dim).index_copy_(0,rows,key.reshape(-1,cache.dim))
+        cache._v.view(-1,cache.dim).index_copy_(0,rows,value.reshape(-1,cache.dim))
     if key.device.type=="cuda":
         stream=torch.cuda.current_stream(key.device)
         for tensor in (key,value,cache._k,cache._v,cache._table):tensor.record_stream(stream)
@@ -118,9 +133,11 @@ def make_workspace(q,cache,splits='auto'):
 def _library():
     path=os.environ.get('WARPKV_LIBRARY',str(Path(__file__).resolve().parents[1]/'build-torch/libwarpkv_cuda.so'))
     lib=ctypes.CDLL(str(Path(path).resolve()));lib.warpkv_cuda_abi_version.argtypes=[];lib.warpkv_cuda_abi_version.restype=ctypes.c_int
-    if lib.warpkv_cuda_abi_version()!=2:raise RuntimeError('unsupported WarpKV CUDA bridge ABI')
+    if lib.warpkv_cuda_abi_version()!=3:raise RuntimeError('unsupported WarpKV CUDA bridge ABI')
     lib.warpkv_decode_cuda.argtypes=[ctypes.c_void_p]*6+[ctypes.c_int]*7+[ctypes.c_void_p,ctypes.POINTER(ctypes.c_char),ctypes.c_size_t]
     lib.warpkv_decode_cuda.restype=ctypes.c_int
+    lib.warpkv_append_cuda.argtypes=[ctypes.c_void_p]*5+[ctypes.c_int]*7+[ctypes.c_longlong]*6+[ctypes.c_void_p,ctypes.POINTER(ctypes.c_char),ctypes.c_size_t]
+    lib.warpkv_append_cuda.restype=ctypes.c_int
     return lib
 
 def paged_decode(q,cache,splits='auto',workspace=None):

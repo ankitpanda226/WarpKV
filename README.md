@@ -197,3 +197,20 @@ speedup is claimed. The append uses eager Torch indexing, not a fused append ker
 
 [Append API and COOK command](docs/APPEND_CACHE.md) ·
 [Audited report](docs/RUN_3913.md) · [Comparison CSV](docs/RUN_3913_COMPARISON.csv)
+
+## Fused CUDA append
+
+The explicit `backend='cuda'` path writes incoming K/V rows in one CUDA launch,
+including strided input views. Job **3915** passed **24 checks**, **18 workers** and
+**1188 growing-prefix oracle comparisons**, with maximum recorded error **4.47e-8**.
+The default append backend remains Torch.
+
+Across three T4 workloads, median 33-update-plus-decode speedups were
+**1.13–2.30× versus Torch append** and **1.28–2.16× versus full-prefix repacking**.
+CUDA was faster in every recorded paired trial, with substantial timing variation
+in some groups. These are synchronized host-wall sequence measurements with
+resident inputs and initial preparation excluded, not isolated append-kernel or
+full-model speedups. All three paths were measured in the same fresh allocation.
+
+[Fused append API and protocol](docs/FUSED_APPEND.md) ·
+[Audited report](docs/RUN_3915.md) · [Comparison CSV](docs/RUN_3915_COMPARISON.csv)

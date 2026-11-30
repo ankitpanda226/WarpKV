@@ -36,9 +36,11 @@ normal PyTorch stream waits across producers/consumers; allocator stream recordi
 does not insert those waits. There is no eviction, resizing, batching across
 sequences, rollback or graph/autograd support.
 
-The CUDA bridge now uses ABI 2 and treats pages as the full table row stride,
+Job 3913 validated ABI 2, which treats pages as the full table row stride,
 which can exceed ceil(active_tokens/16). Rebuild the shared library; the wrapper
-rejects an old ABI 1 library rather than passing reserved storage to it.
+now requires ABI 3, which adds an optional fused append entry point.
+Both old ABI 1/2 libraries are rejected. Job 3915 validated the fused path; see
+FUSED_APPEND.md and RUN_3915.md. The default append backend remains Torch.
 With automatic splits, growing past token 1 or 32 changes the selected workspace
 size. Recreate the workspace or explicitly use a fixed split count for reuse.
 
@@ -62,7 +64,7 @@ bash scripts/cook.sh fetch
 
 append.sbatch uses the existing Torch module setup and a one-GPU, four-CPU, 8 GiB,
 15-minute Slurm allocation. It records sources, environment and bridge hashes,
-rebuilds the ABI 2 library, and runs all 22 CTest groups/cases. It then runs
+rebuilds the current ABI 3 library, and runs the full CTest suite (now 24 groups/cases with fused-append checks). It then runs
 scripts/append_benchmark.py, retaining command, stdout, stderr and exit records
 plus a progress manifest under results/cook-JOB/append-sweep. Failures stop the
 run without retries; timed-out workers retain partial output.

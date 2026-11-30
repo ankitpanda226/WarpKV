@@ -41,6 +41,11 @@ class TorchCpuTests(unittest.TestCase):
             self.assertEqual(cache.tokens,65)
             torch.testing.assert_close(cache._k,before[0],atol=0,rtol=0)
             torch.testing.assert_close(cache._v,before[1],atol=0,rtol=0)
+        fresh=empty_kv_cache(2,7,65)
+        for backend in ('cuda','invalid'):
+            with self.assertRaises(ValueError):append_kv_(fresh,key[:,:1],value[:,:1],backend=backend)
+            self.assertEqual(fresh.tokens,0)
+            self.assertEqual(torch.count_nonzero(fresh._k).item(),0)
         reserved=pack_kv(key[:,:17],value[:,:17],capacity=65)
         append_kv_(reserved,key[:,17:],value[:,17:])
         torch.testing.assert_close(unpack_kv(reserved)[0],key,atol=0,rtol=0)

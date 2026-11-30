@@ -30,10 +30,11 @@ output = paged_decode(query, cache, splits=8, workspace=workspace)
 Add the repository's python directory to PYTHONPATH. Build with ENABLE_CUDA=ON
 and ENABLE_TORCH_BRIDGE=ON. WARPKV_LIBRARY selects the resulting shared library;
 its default is build-torch/libwarpkv_cuda.so. Set it before the first decode
-call; the loaded library is cached. ABI version 2 is now checked on load; rebuild the bridge after updating.
+call; the loaded library is cached. ABI version 3 is now checked on load; rebuild the bridge after updating.
 Job 3872 validated version 1. Version 2 permits a reserved page-table stride
 larger than the active prefix; job 3913 validated it and incremental append.
-See APPEND_CACHE.md and RUN_3913.md.
+Version 3 adds the fused append entry point, validated by job 3915.
+See APPEND_CACHE.md, RUN_3913.md and FUSED_APPEND.md.
 
 Input shapes are query [query_heads,dim] and dense K/V [kv_heads,tokens,dim].
 FP32, one query per head and the existing shape limits are supported. KV heads
@@ -70,8 +71,9 @@ CUDA_VISIBLE_DEVICES is never overridden.
 
 The job records actual Torch/Python/CUDA versions, device, supported architectures,
 source hashes, bridge linkage and binary hash. With the expected Torch module,
-CTest includes 22 groups/cases: five CPU/tooling groups, sixteen native CUDA
-cases and the adapter GPU group. The latter validates four split counts for MHA,
+job 3872 ran 22 groups/cases: five CPU/tooling groups, sixteen native CUDA
+cases and the adapter GPU group. The current suite adds append protocol and
+fused append GPU groups (24 total), validated by job 3915. The latter validates four split counts for MHA,
 GQA, MQA, ragged dimensions, page boundaries and a side stream, plus SDPA outputs.
 The existing standalone path is retested after extracting the shared kernel header.
 No sanitizer or hardware-counter profiling is requested by this job.
