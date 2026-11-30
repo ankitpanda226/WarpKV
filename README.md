@@ -4,12 +4,14 @@ CUDA C++ paged decode attention with online stable softmax and Split-KV reductio
 
 **Status:** MHA/GQA/MQA decode, memory checks, repeated benchmarks and a fixed
 split selector are GPU-validated on GTX 1080 Ti. The eager PyTorch adapter and
-matched FP32 SDPA math comparison are validated on T4; further optimization
-and deeper framework integration remain in progress.
+matched FP32 SDPA math comparison are validated on T4. FP16, ring-prefix eviction,
+native variable-length batching and sanitizer checks are also validated on T4.
 
 ## Implemented
 
-- FP32 single-query decode over a paged KV cache, with page size 16.
+- FP16/FP32 query and KV storage, FP32 accumulation/output, with page size 16.
+- Single-sequence Split-KV and one-partition variable-length native batch decode.
+- Reserved storage, strided fused append and ring-prefix eviction/refill.
 - Separate query/KV heads for MHA, grouped-query (GQA) and multi-query (MQA) attention.
 - One warp per head/split; stable online softmax without a full score matrix.
 - A second CUDA kernel merges partial maxima, denominators and weighted values.
@@ -171,11 +173,18 @@ adapter, without autograd or registered/compiled operator support.
 [Summary CSV](evidence/run-3872/torch-sweep/summary.csv) ·
 [Raw worker records](evidence/run-3872/torch-sweep/raw)
 
-## Next work
+## FP16, eviction and variable-length batching
 
-Broaden split-selection evaluation across GPUs and fresh shapes. Cache
-eviction, FP16, INT8/INT4 quantization, registered/autograd framework operators, Triton and
-prefill attention are not implemented.
+Job **3937** validated FP16 storage/inputs, ring-prefix eviction/refill and native
+variable-length batch decode. All **27 regression checks** and four unfiltered
+sanitizer executions of **99 attention checks each** passed, with maximum
+instrumented error **5.31e-8**. Accumulation and output remain FP32.
+
+Batching supports up to 32 sequences in one native attention launch, with one
+partition per sequence/head. There is no new FP16/batch speedup claim. See the
+[API guide](docs/CACHE_FEATURES.md) and [audited report](docs/RUN_3937.md).
+INT8/INT4 quantization, registered/autograd operators, Triton and prefill attention
+remain outside this completion pass. Broader selector evaluation remains research work.
 
 Related projects: [TensorForge](https://github.com/ankitpanda226/TensorForge) ·
 [CollectiveForge](https://github.com/ankitpanda226/CollectiveForge).

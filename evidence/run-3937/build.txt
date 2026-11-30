@@ -1,0 +1,63 @@
+[ 33%] Building CXX object CMakeFiles/reference_tests.dir/tests/reference_tests.cpp.o
+[ 33%] Building CUDA object CMakeFiles/warpkv_cuda.dir/kernels/torch_bridge.cu.o
+[ 50%] Building CUDA object CMakeFiles/warpkv.dir/kernels/main.cu.o
+[ 66%] Linking CXX executable reference_tests
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN11warpkv_cuda6decodeIffEEvPKT_PKT0_S6_PKiPfiiiiiii' for 'sm_75'
+ptxas info    : Function properties for _ZN11warpkv_cuda6decodeIffEEvPKT_PKT0_S6_PKiPfiiiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 420 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN11warpkv_cuda6finishEPKfPfii' for 'sm_75'
+ptxas info    : Function properties for _ZN11warpkv_cuda6finishEPKfPfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 35 registers, used 0 barriers, 376 bytes cmem[0]
+[ 66%] Built target reference_tests
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN11warpkv_cuda12batch_decodeI6__halfS1_EEvPKT_PKlPfii' for 'sm_75'
+ptxas info    : Function properties for _ZN11warpkv_cuda12batch_decodeI6__halfS1_EEvPKT_PKlPfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN11warpkv_cuda12batch_decodeIf6__halfEEvPKT_PKlPfii' for 'sm_75'
+ptxas info    : Function properties for _ZN11warpkv_cuda12batch_decodeIf6__halfEEvPKT_PKlPfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN11warpkv_cuda12batch_decodeI6__halffEEvPKT_PKlPfii' for 'sm_75'
+ptxas info    : Function properties for _ZN11warpkv_cuda12batch_decodeI6__halffEEvPKT_PKlPfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN11warpkv_cuda12batch_decodeIffEEvPKT_PKlPfii' for 'sm_75'
+ptxas info    : Function properties for _ZN11warpkv_cuda12batch_decodeIffEEvPKT_PKlPfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN11warpkv_cuda6decodeI6__halfS1_EEvPKT_PKT0_S7_PKiPfiiiiiii' for 'sm_75'
+ptxas info    : Function properties for _ZN11warpkv_cuda6decodeI6__halfS1_EEvPKT_PKT0_S7_PKiPfiiiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 63 registers, used 0 barriers, 420 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN11warpkv_cuda6decodeIf6__halfEEvPKT_PKT0_S7_PKiPfiiiiiii' for 'sm_75'
+ptxas info    : Function properties for _ZN11warpkv_cuda6decodeIf6__halfEEvPKT_PKT0_S7_PKiPfiiiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 62 registers, used 0 barriers, 420 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN11warpkv_cuda6decodeI6__halffEEvPKT_PKT0_S7_PKiPfiiiiiii' for 'sm_75'
+ptxas info    : Function properties for _ZN11warpkv_cuda6decodeI6__halffEEvPKT_PKT0_S7_PKiPfiiiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 420 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN11warpkv_cuda9append_kvI6__halfEEvPKT_S4_PS2_S5_PKiiiiixxxxxx' for 'sm_75'
+ptxas info    : Function properties for _ZN11warpkv_cuda9append_kvI6__halfEEvPKT_S4_PS2_S5_PKiiiiixxxxxx
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 0 barriers, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN11warpkv_cuda6decodeIffEEvPKT_PKT0_S6_PKiPfiiiiiii' for 'sm_75'
+ptxas info    : Function properties for _ZN11warpkv_cuda6decodeIffEEvPKT_PKT0_S6_PKiPfiiiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 420 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN11warpkv_cuda9append_kvIfEEvPKT_S3_PS1_S4_PKiiiiixxxxxx' for 'sm_75'
+ptxas info    : Function properties for _ZN11warpkv_cuda9append_kvIfEEvPKT_S3_PS1_S4_PKiiiiixxxxxx
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 0 barriers, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN11warpkv_cuda6finishEPKfPfii' for 'sm_75'
+ptxas info    : Function properties for _ZN11warpkv_cuda6finishEPKfPfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 35 registers, used 0 barriers, 376 bytes cmem[0]
+[ 83%] Linking CUDA shared library libwarpkv_cuda.so
+[ 83%] Built target warpkv_cuda
+[100%] Linking CUDA executable warpkv
+[100%] Built target warpkv

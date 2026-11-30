@@ -27,10 +27,10 @@ previously for TensorForge:
 WARPKV_SANITIZER can select a different executable explicitly. Missing tools cause
 a failure; there is no installation, shared-software change or fallback to a
 skipped check. The job records the actual tool version/help/path and executable
-hash. It builds the existing ABI 3 bridge in build-sanitizer with Release
+hash. It builds the current ABI 4 bridge in build-sanitizer with Release
 optimization and -lineinfo, saving source hashes, library hash, linkage and
-Torch/GPU metadata. The ordinary regression suite now has 25 checks: seven
-CPU/tooling groups, sixteen native cases and two adapter GPU groups.
+Torch/GPU metadata. The ordinary regression suite now has 27 checks: eight
+CPU/tooling groups, sixteen native cases and three adapter GPU groups.
 
 The job then invokes scripts/sanitizer_suite.py: two cases under each of
 memcheck, initcheck, racecheck and synccheck, for eight instrumented processes.
@@ -111,3 +111,5 @@ coverage, missing/nonzero/duplicate summaries, runtime metadata, process failure
 and timeouts. The mocked COOK workflow exercises the new sanitize action, immutable
 snapshots, fetch, path quoting, partition validation and allocation guard.
 These fixtures execute no CUDA or sanitizer workload.
+
+Job 3925 validated ABI 3 FP32 probes. ABI 4 FP16/eviction/batch validation passed in job 3937; see CACHE_FEATURES.md.

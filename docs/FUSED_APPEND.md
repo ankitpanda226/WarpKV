@@ -13,7 +13,8 @@ append_kv_(cache, key_chunk, value_chunk, backend='cuda')
 The existing default backend='torch' is retained. Both backends share all input
 contracts, capacity validation, mutable cache semantics and stream requirements
 from APPEND_CACHE.md. The CUDA path requires CUDA FP32 tensors and a rebuilt
-ABI 3 shared library. Old libraries are explicitly rejected on load.
+ABI 4 shared library in this checkout. Job 3915 validated ABI 3; job 3937 validated the completion
+pass ABI 4 paths. Old libraries are explicitly rejected on load.
 
 One block handles an incoming KV-head/token row, with 128 threads copying both K
 and V across dimensions. Each thread resolves the physical row through the same

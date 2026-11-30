@@ -1,5 +1,23 @@
 # Validation status — November 29, 2026
 
+## FP16 / prefix eviction / native batching verified — job 3937
+
+All 27 checks and four unfiltered sanitizer runs of the 99-check feature test
+passed on T4 / Torch 2.13.0+cu126. All 38 source hashes matched; maximum recorded
+instrumented attention error was 5.30853868e-8. ABI 4 FP16/FP32 dispatch, wrapped
+prefix eviction/refill and variable-length native batching are validated on the
+tested cases. Accumulation/output remain FP32. No new performance claim is made;
+see RUN_3937.md for exact scope and tool limits.
+
+## FP16 / eviction / batch completion pass prepared — GPU validation pending
+
+ABI 4 adds typed FP16/FP32 input dispatch, ring-prefix eviction and wrapped
+refill, and one native variable-length batch attention launch. Accumulation/output
+remain FP32. CPU storage, wraparound, payload and contract checks pass. The features
+job prepares 27 regression checks and four unfiltered sanitizer executions of the
+new 99-check GPU feature test. Prior FP32 source-commit evidence does not establish
+these new paths. See CACHE_FEATURES.md.
+
 ## Bridge / fused append sanitizer validation verified — job 3925
 
 All 25 regression checks and all eight unfiltered sanitizer processes passed on

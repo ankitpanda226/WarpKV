@@ -33,13 +33,13 @@ Rejected input contracts preserve storage and token count. Runtime/device failur
 are not transactional: discard a cache after such a failure. Private fields must
 not be modified. Appends and decodes sharing one cache must be serialized. Use
 normal PyTorch stream waits across producers/consumers; allocator stream recording
-does not insert those waits. There is no eviction, resizing, batching across
-sequences, rollback or graph/autograd support.
+does not insert those waits. Prefix eviction and variable-length batching are now available through the
+separate APIs in CACHE_FEATURES.md. There is no resizing, rollback or graph/autograd support.
 
 Job 3913 validated ABI 2, which treats pages as the full table row stride,
 which can exceed ceil(active_tokens/16). Rebuild the shared library; the wrapper
-now requires ABI 3, which adds an optional fused append entry point.
-Both old ABI 1/2 libraries are rejected. Job 3915 validated the fused path; see
+now requires ABI 4, which adds an optional fused append entry point.
+Older ABI 1/2/3 libraries are rejected. Job 3915 validated the fused path; see
 FUSED_APPEND.md and RUN_3915.md. The default append backend remains Torch.
 With automatic splits, growing past token 1 or 32 changes the selected workspace
 size. Recreate the workspace or explicitly use a fixed split count for reuse.
@@ -64,7 +64,7 @@ bash scripts/cook.sh fetch
 
 append.sbatch uses the existing Torch module setup and a one-GPU, four-CPU, 8 GiB,
 15-minute Slurm allocation. It records sources, environment and bridge hashes,
-rebuilds the current ABI 3 library, and runs the full CTest suite (now 24 groups/cases with fused-append checks). It then runs
+rebuilds the current ABI 4 library, and runs the full CTest suite (now 27 groups/cases with completion-pass checks). It then runs
 scripts/append_benchmark.py, retaining command, stdout, stderr and exit records
 plus a progress manifest under results/cook-JOB/append-sweep. Failures stop the
 run without retries; timed-out workers retain partial output.
@@ -91,3 +91,5 @@ update-plus-attention pipeline on resident synthetic data, not isolated kernel
 latency, token generation, H2D transfer or a full language model. The append path
 holds its full reserved capacity; the repack path allocates for each prefix, so
 memory allocation policies differ explicitly. No speedup is assumed.
+
+Prefix eviction/refill is validated by job 3937; see CACHE_FEATURES.md.

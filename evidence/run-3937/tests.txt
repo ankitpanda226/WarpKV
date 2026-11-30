@@ -1,0 +1,60 @@
+Internal ctest changing into directory: /nfs/cook-home/ankitpanda/gpu-projects/WarpKV/runs/20261130T043626Z-2140606/build-sanitizer
+Test project /nfs/cook-home/ankitpanda/gpu-projects/WarpKV/runs/20261130T043626Z-2140606/build-sanitizer
+      Start  1: reference
+ 1/27 Test  #1: reference ........................   Passed    0.01 sec
+      Start  2: sanitizer_protocol
+ 2/27 Test  #2: sanitizer_protocol ...............   Passed    0.33 sec
+      Start  3: benchmark_suite
+ 3/27 Test  #3: benchmark_suite ..................   Passed    0.57 sec
+      Start  4: append_protocol
+ 4/27 Test  #4: append_protocol ..................   Passed    0.08 sec
+      Start  5: torch_protocol
+ 5/27 Test  #5: torch_protocol ...................   Passed    0.13 sec
+      Start  6: cache_features_cpu
+ 6/27 Test  #6: cache_features_cpu ...............   Passed    3.01 sec
+      Start  7: torch_cpu
+ 7/27 Test  #7: torch_cpu ........................   Passed    2.14 sec
+      Start  8: remote_workflow
+ 8/27 Test  #8: remote_workflow ..................   Passed    2.36 sec
+      Start  9: cache_features_gpu
+ 9/27 Test  #9: cache_features_gpu ...............   Passed    3.20 sec
+      Start 10: fused_append_gpu
+10/27 Test #10: fused_append_gpu .................   Passed    2.79 sec
+      Start 11: torch_gpu
+11/27 Test #11: torch_gpu ........................   Passed    4.26 sec
+      Start 12: gpu_0
+12/27 Test #12: gpu_0 ............................   Passed    0.37 sec
+      Start 13: gpu_1
+13/27 Test #13: gpu_1 ............................   Passed    0.36 sec
+      Start 14: gpu_2
+14/27 Test #14: gpu_2 ............................   Passed    0.33 sec
+      Start 15: gpu_3
+15/27 Test #15: gpu_3 ............................   Passed    0.31 sec
+      Start 16: gpu_max_dim
+16/27 Test #16: gpu_max_dim ......................   Passed    0.30 sec
+      Start 17: gpu_options
+17/27 Test #17: gpu_options ......................   Passed    0.29 sec
+      Start 18: gpu_long
+18/27 Test #18: gpu_long .........................   Passed    0.41 sec
+      Start 19: gpu_auto_single
+19/27 Test #19: gpu_auto_single ..................   Passed    0.28 sec
+      Start 20: gpu_auto_boundary32
+20/27 Test #20: gpu_auto_boundary32 ..............   Passed    0.27 sec
+      Start 21: gpu_auto_boundary33
+21/27 Test #21: gpu_auto_boundary33 ..............   Passed    0.28 sec
+      Start 22: gpu_explicit_split
+22/27 Test #22: gpu_explicit_split ...............   Passed    0.28 sec
+      Start 23: gpu_gqa
+23/27 Test #23: gpu_gqa ..........................   Passed    0.28 sec
+      Start 24: gpu_mqa
+24/27 Test #24: gpu_mqa ..........................   Passed    0.27 sec
+      Start 25: gpu_gqa_pages
+25/27 Test #25: gpu_gqa_pages ....................   Passed    0.28 sec
+      Start 26: gpu_gqa_long
+26/27 Test #26: gpu_gqa_long .....................   Passed    0.34 sec
+      Start 27: gpu_gqa_auto
+27/27 Test #27: gpu_gqa_auto .....................   Passed    0.28 sec
+
+100% tests passed, 0 tests failed out of 27
+
+Total Test time (real) =  23.93 sec

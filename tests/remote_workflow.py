@@ -80,6 +80,10 @@ printf 'Submitted batch job 12345\\n'
     assert 'Batch script: cook.sbatch' in submitted.stdout
     assert run('torch','bad;partition').returncode==2
     assert run('submit', 'bad;partition').returncode == 2
+    extra=run('features','t4')
+    assert extra.returncode==0,extra.stdout+extra.stderr
+    assert 'features.sbatch' in extra.stdout
+    assert run('features','bad;partition').returncode==2
     guard_env = dict(env)
     guard_env.pop('SLURM_JOB_ID', None)
     guard = subprocess.run(['bash', str(local / 'cook.sbatch')], env=guard_env,
@@ -93,4 +97,6 @@ printf 'Submitted batch job 12345\\n'
     assert fused_guard.returncode!=0 and 'Submit via sbatch' in fused_guard.stderr
     sanitizer_guard=subprocess.run(['bash',str(local/'sanitizer.sbatch')],env=guard_env,capture_output=True,text=True)
     assert sanitizer_guard.returncode!=0 and 'Submit via sbatch' in sanitizer_guard.stderr
+    extra_guard=subprocess.run(['bash',str(local/'features.sbatch')],env=guard_env,capture_output=True,text=True)
+    assert extra_guard.returncode!=0 and 'Submit via sbatch' in extra_guard.stderr
 print('COOK sync/snapshot/submit/fetch, path quoting, partition validation and allocation guard passed')

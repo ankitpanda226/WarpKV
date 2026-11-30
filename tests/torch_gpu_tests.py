@@ -24,9 +24,7 @@ def check(h,kv,t,d,seed,side_stream=False):
         assert got.data_ptr()!=other.data_ptr()
         torch.testing.assert_close(got.cpu(),reference,atol=2e-5,rtol=2e-3)
         torch.testing.assert_close(sdpa_math(q,k,v).cpu(),reference,atol=2e-5,rtol=2e-3)
-        try:paged_decode(q.half(),cache)
-        except TypeError:pass
-        else:raise AssertionError('half query accepted')
+        torch.testing.assert_close(paged_decode(q.half(),cache).cpu(),dense_reference(qcpu.half(),kcpu,vcpu),atol=2e-5,rtol=2e-3)
     stream.synchronize()
     print('Passed Torch CUDA',h,kv,t,d,'side_stream',side_stream,flush=True)
 

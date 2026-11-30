@@ -20,7 +20,7 @@ int main(int argc,char** argv){try{
         int splits=choices[(position+options.order-1)%4];
         if(selected && splits!=selected)continue;
         DeviceBuffer<float> partial(std::size_t(h)*splits*(d+2));
-        auto launch=[&]{warpkv_cuda::decode<<<dim3(h,splits),32>>>(dq.data,dk.data,dv.data,table.data,partial.data,t,d,cache.pages,splits,h/options.kv_heads);
+        auto launch=[&]{warpkv_cuda::decode<<<dim3(h,splits),32>>>(dq.data,dk.data,dv.data,table.data,partial.data,t,d,cache.pages,splits,h/options.kv_heads,0,t);
                        warpkv_cuda::finish<<<h,32>>>(partial.data,out.data,d,splits);};
         CUDA(cudaMemset(out.data,0xff,out.size*sizeof(float)));
         CUDA(cudaMemset(partial.data,0xff,partial.size*sizeof(float)));

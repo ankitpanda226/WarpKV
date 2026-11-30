@@ -3617,5 +3617,152 @@
     "source": "results/remote/20261130T033424Z-2138554/results/cook-3925/torch-environment.json",
     "published": "evidence/run-3925/torch-environment.json",
     "sha256": "edbbd2f0b92816464af55e06a428fd227037bff25d2555b684f6a566ee2791e8"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/bridge-libraries.txt",
+    "published": "evidence/run-3937/bridge-libraries.txt",
+    "sha256": "ea403ae2149c49a17797d2d61d3f250231cac3fbefe42973133c1955367115d8"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/bridge-sha256.txt",
+    "published": "evidence/run-3937/bridge-sha256.txt",
+    "sha256": "08d9da0ecdce3b4e68874c5be8e0a63038c70a0621f662c22f6b238937cecc23"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/build.txt",
+    "published": "evidence/run-3937/build.txt",
+    "sha256": "0bdae3b6265b322abb53e01f2f3e79990598ce14c6363ff46a7b165e9a0d9160"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/configure.txt",
+    "published": "evidence/run-3937/configure.txt",
+    "sha256": "646b3ff1b6f501efe0cb7b63035feddf720ae7246fc1a2e30a71ab9d526c1fa9"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/end-utc.txt",
+    "published": "evidence/run-3937/end-utc.txt",
+    "sha256": "750438adb72b421f238bfe1a80515eeeb9083fb23002f7aa954bebd1bbfc3bc9"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/exit-code.txt",
+    "published": "evidence/run-3937/exit-code.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/features-initcheck.txt",
+    "published": "evidence/run-3937/features-initcheck.txt",
+    "sha256": "a0503982f5495a97aea0b83b526e4a000371ba19ea2eab2571374a6408500bdb"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/features-memcheck.txt",
+    "published": "evidence/run-3937/features-memcheck.txt",
+    "sha256": "aa2aa5313965dafa2b4563e78b540ae50d277828d2dceed9d3c9b0ead88c8dc8"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/features-racecheck.txt",
+    "published": "evidence/run-3937/features-racecheck.txt",
+    "sha256": "46513492a4a1d11f06395618bac694c7907f8e8394504ccc238fd968fc809886"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/features-synccheck.txt",
+    "published": "evidence/run-3937/features-synccheck.txt",
+    "sha256": "1ca6ef9fd78c3a7d0ebb381e5ef2afc11df3d97ab4d883308b417b39ac4bcfcb"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/gpus.txt",
+    "published": "evidence/run-3937/gpus.txt",
+    "sha256": "951ca74f5a67a552c23f97df5863b0febf649c09f9ff8030cfcff4931314f90f"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/modules.txt",
+    "published": "evidence/run-3937/modules.txt",
+    "sha256": "e3bd1e17e89e56a096ef84f291c3ed621c243a9a11bc2e7fe0cef86e865a2625"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/nvcc.txt",
+    "published": "evidence/run-3937/nvcc.txt",
+    "sha256": "d039bce5999cd136f7ea930eee0408e108a8887b3ae7b0050de6071f20cd9817"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/run.log",
+    "published": "evidence/run-3937/run.log",
+    "sha256": "9e22d5fb2166c1248f7b292e77ed7b08a39dff839b91a2c27eece5c2c222e4bc"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/sanitizer-help.txt",
+    "published": "evidence/run-3937/sanitizer-help.txt",
+    "sha256": "b3b1a7cfa8c3d9f454faffa89555c3c429d759aa56661f94817d4915109ec097"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/sanitizer-path.txt",
+    "published": "evidence/run-3937/sanitizer-path.txt",
+    "sha256": "8b214fd463a524b4765aabb30baa9db0ca805ce7f46dc7cf5fc93071a37e28b0"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/sanitizer-version.txt",
+    "published": "evidence/run-3937/sanitizer-version.txt",
+    "sha256": "f0b2c7bccd4126bbb975322ce15b8f02c79e8f99e46510b3dc01e48450e3741e"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/source-sha256.txt",
+    "published": "evidence/run-3937/source-sha256.txt",
+    "sha256": "3f854f293714345a7aab0d25040472e2011d39d5216111b8648ae0401abcccca"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/start-utc.txt",
+    "published": "evidence/run-3937/start-utc.txt",
+    "sha256": "c085790f5f229342251186b6bb8fa932d5d2ea1b83ebf2d3429a99c19c5d2cf4"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/tests.txt",
+    "published": "evidence/run-3937/tests.txt",
+    "sha256": "a5190a0fddf2eefd39b38a1cd60c4f71d01ec2ed73f0886bfd97ebc32ff0b870"
+  },
+  {
+    "job": "3937",
+    "snapshot": "20261130T043626Z-2140606",
+    "source": "results/remote/20261130T043626Z-2140606/results/cook-3937/torch-environment.json",
+    "published": "evidence/run-3937/torch-environment.json",
+    "sha256": "edbbd2f0b92816464af55e06a428fd227037bff25d2555b684f6a566ee2791e8"
   }
 ]
