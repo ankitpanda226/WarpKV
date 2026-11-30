@@ -12,13 +12,13 @@ struct DeviceGuard {
     ~DeviceGuard(){cudaSetDevice(previous);}
 };
 }
-extern "C" int warpkv_cuda_abi_version(){return 1;}
+extern "C" int warpkv_cuda_abi_version(){return 2;}
 extern "C" int warpkv_decode_cuda(const float* q,const float* k,const float* v,const int* table,
     float* partial,float* out,int heads,int kv_heads,int tokens,int dim,int pages,int splits,
     int device,void* stream_handle,char* error,std::size_t capacity) noexcept {
     try {
         if(!q||!k||!v||!table||!partial||!out||heads<1||heads>32||kv_heads<1||kv_heads>heads||heads%kv_heads||
-           tokens<1||tokens>8192||dim<1||dim>256||pages!=(tokens+15)/16||
+           tokens<1||tokens>8192||dim<1||dim>256||pages<(tokens+15)/16||pages>512||
            (splits!=1&&splits!=2&&splits!=4&&splits!=8))throw std::runtime_error("invalid WarpKV ABI arguments");
         DeviceGuard guard(device);auto stream=reinterpret_cast<cudaStream_t>(stream_handle);
         warpkv_cuda::decode<<<dim3(heads,splits),32,0,stream>>>(q,k,v,table,partial,tokens,dim,pages,splits,heads/kv_heads);

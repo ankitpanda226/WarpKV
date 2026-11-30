@@ -30,7 +30,10 @@ output = paged_decode(query, cache, splits=8, workspace=workspace)
 Add the repository's python directory to PYTHONPATH. Build with ENABLE_CUDA=ON
 and ENABLE_TORCH_BRIDGE=ON. WARPKV_LIBRARY selects the resulting shared library;
 its default is build-torch/libwarpkv_cuda.so. Set it before the first decode
-call; the loaded library is cached. ABI version 1 is checked on load.
+call; the loaded library is cached. ABI version 2 is now checked on load; rebuild the bridge after updating.
+Job 3872 validated version 1. Version 2 permits a reserved page-table stride
+larger than the active prefix; job 3913 validated it and incremental append.
+See APPEND_CACHE.md and RUN_3913.md.
 
 Input shapes are query [query_heads,dim] and dense K/V [kv_heads,tokens,dim].
 FP32, one query per head and the existing shape limits are supported. KV heads

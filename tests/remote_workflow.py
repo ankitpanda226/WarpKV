@@ -65,6 +65,10 @@ printf 'Submitted batch job 12345\\n'
     torch_job=run('torch','t4')
     assert torch_job.returncode==0,torch_job.stdout+torch_job.stderr
     assert 'Batch script: torch.sbatch' in torch_job.stdout
+    append_job=run('append','t4')
+    assert append_job.returncode==0,append_job.stdout+append_job.stderr
+    assert 'Batch script: append.sbatch' in append_job.stdout
+    assert run('append','bad;partition').returncode==2
     assert 'Batch script: cook.sbatch' in submitted.stdout
     assert run('torch','bad;partition').returncode==2
     assert run('submit', 'bad;partition').returncode == 2
@@ -75,4 +79,6 @@ printf 'Submitted batch job 12345\\n'
     assert guard.returncode != 0 and 'Submit via sbatch' in guard.stderr
     torch_guard=subprocess.run(['bash',str(local/'torch.sbatch')],env=guard_env,capture_output=True,text=True)
     assert torch_guard.returncode!=0 and 'Submit via sbatch' in torch_guard.stderr
+    append_guard=subprocess.run(['bash',str(local/'append.sbatch')],env=guard_env,capture_output=True,text=True)
+    assert append_guard.returncode!=0 and 'Submit via sbatch' in append_guard.stderr
 print('COOK sync/snapshot/submit/fetch, path quoting, partition validation and allocation guard passed')

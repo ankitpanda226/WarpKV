@@ -153,7 +153,8 @@ policies are separate labels, and CUDA-event intervals include host-launch gaps.
 Cold page-packing medians were **26.7–28.3 ms**, measured separately and excluded
 from those call timings. Input transfer, allocation and first-use costs are
 recorded. Packing is not amortized by an end-to-end model benchmark; cache
-append/eviction is still absent. The comparator is SDPA MATH, not automatic or
+append was separately validated by job 3913; eviction is absent.
+The comparator is SDPA MATH, not automatic or
 fused-backend selection. No broader PyTorch or model-level speedup is claimed.
 
 ```python
@@ -173,8 +174,26 @@ adapter, without autograd or registered/compiled operator support.
 ## Next work
 
 Broaden split-selection evaluation across GPUs and fresh shapes. Cache
-append/eviction, FP16, INT8/INT4 quantization, registered/autograd framework operators, Triton and
+eviction, FP16, INT8/INT4 quantization, registered/autograd framework operators, Triton and
 prefill attention are not implemented.
 
 Related projects: [TensorForge](https://github.com/ankitpanda226/TensorForge) ·
 [CollectiveForge](https://github.com/ankitpanda226/CollectiveForge).
+
+## Incremental cache append
+
+Reserved-capacity K/V caches now append new token rows without reallocating
+physical storage or repacking earlier tokens. Job **3913** passed all **22 checks**,
+plus **594 growing-prefix oracle comparisons** across 18 worker processes on T4.
+Maximum recorded absolute error was **4.47e-8**. MHA/GQA/MQA, reserved page-table
+strides and non-default-stream execution were checked.
+
+For 33 updates plus decodes, repack/append ratios of median sequence times were
+**0.947×, 1.059× and 1.112×** across three predeclared shapes. Append regressed the
+short case, and the middle case had mixed paired outcomes. This is a resident-input
+update-plus-attention comparison with fixed split-8 and reusable decode workspace;
+it excludes initial packing, transfer and full-model execution. No universal
+speedup is claimed. The append uses eager Torch indexing, not a fused append kernel.
+
+[Append API and COOK command](docs/APPEND_CACHE.md) ·
+[Audited report](docs/RUN_3913.md) · [Comparison CSV](docs/RUN_3913_COMPARISON.csv)

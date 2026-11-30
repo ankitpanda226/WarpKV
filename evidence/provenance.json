@@ -2028,5 +2028,621 @@
     "source": "results/remote/20261130T000541Z-2130155/results/cook-3872/torch-sweep/trials.csv",
     "published": "evidence/run-3872/torch-sweep/trials.csv",
     "sha256": "f190339b7066c3384e4136e1c175d672fe78e12b19813fed91e05b764e956b61"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-progress.txt",
+    "published": "evidence/run-3913/append-progress.txt",
+    "sha256": "3e4e7474c10d2b6b62d3bf5f379dc05743c77602e5ed92d174bde1573d072b26"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/manifest.json",
+    "published": "evidence/run-3913/append-sweep/manifest.json",
+    "sha256": "1d0a361e7658af3f3c18fd9f6334b4cc1420a09d8d62866d7d7ab462d56cc8f6"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-0-command.json",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-0-command.json",
+    "sha256": "cf979327c414a1142b8b917651bd9e17dc7cf70ee8bbb9f2c7ccc26322fc181a"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-0-returncode.txt",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-0-returncode.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-0.json",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-0.json",
+    "sha256": "4f3498b8696a59a4320889995f8a90cf3f0fea3ddbed8c34f562864225d6fa0b"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-0.stderr",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-0.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-1-command.json",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-1-command.json",
+    "sha256": "e630ea9a7f528a60fb4e200e7b623f1ede68aad82a35863c470c0911ce4f88ad"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-1-returncode.txt",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-1-returncode.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-1.json",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-1.json",
+    "sha256": "084d6e3be7df874637961654a458ea051ea9f8118c746a68aa739315302529e2"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-1.stderr",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-1.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-2-command.json",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-2-command.json",
+    "sha256": "a36a94484ac9177d9192a196f922d913ebd9ff5cd5a3b0619fb5d076e258dbb8"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-2-returncode.txt",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-2-returncode.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-2.json",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-2.json",
+    "sha256": "6d52af788083c41972d5fd726351e131f165233d2eb6cad631725d0c027c90fe"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-2.stderr",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-2.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-3-command.json",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-3-command.json",
+    "sha256": "98a9afa02741fa3bdf284691a29059a49c777ce68b4edd67a67fe7e76374abf1"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-3-returncode.txt",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-3-returncode.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-3.json",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-3.json",
+    "sha256": "496027c052bfb9d05838ae393915d9798adaeb10894694b5a10e87456ab3b638"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-3.stderr",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-3.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-4-command.json",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-4-command.json",
+    "sha256": "1a5b2e69abad631b4fc4ff6b59d8c7aa78f20978c472dc19c845b6fc3220e73d"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-4-returncode.txt",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-4-returncode.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-4.json",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-4.json",
+    "sha256": "886e5f8ab9fc35ad39707465c931d896ae37736939f6bc10be3a65c786a4527f"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-4.stderr",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-4.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-5-command.json",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-5-command.json",
+    "sha256": "00a2825ef341443ac3fa149e56a89517f17c38d04a5c1b4f96c83a608b970ee8"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-5-returncode.txt",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-5-returncode.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-5.json",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-5.json",
+    "sha256": "760087231a991018eba35e917d0fa471456b9f140353e39cb7091175a925fd5a"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-0-trial-5.stderr",
+    "published": "evidence/run-3913/append-sweep/shape-0-trial-5.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-0-command.json",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-0-command.json",
+    "sha256": "d1138aaf6336f5e5792984d4cb5c18d62d3754f29058c29b15a6a82a7e3a8c7c"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-0-returncode.txt",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-0-returncode.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-0.json",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-0.json",
+    "sha256": "f5185b332dafa1e27a859100792bea134e5321be5ffd9f82f0397336c20c95c8"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-0.stderr",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-0.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-1-command.json",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-1-command.json",
+    "sha256": "1940d1fe1ea47976ec9d84653b7c214e8d307aa8df1611e427504853c1e2e403"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-1-returncode.txt",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-1-returncode.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-1.json",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-1.json",
+    "sha256": "bd423c770abbb8a2f4908391f7f3d331ac7421b2089bacbc63061a1648d2b40e"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-1.stderr",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-1.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-2-command.json",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-2-command.json",
+    "sha256": "7da4a9e5736236c5ff4cf1cb5bd54338020765f8a73f417ddd11599fc36420db"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-2-returncode.txt",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-2-returncode.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-2.json",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-2.json",
+    "sha256": "04e10f8273cf4d2cf6902a34f0cd3f91e93cdaa06c1be76e2c02bb740482de40"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-2.stderr",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-2.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-3-command.json",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-3-command.json",
+    "sha256": "9d322754088d5866993e56f0b830d22bb2db2a19b5bdfb096aa9d4c3f18709b2"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-3-returncode.txt",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-3-returncode.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-3.json",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-3.json",
+    "sha256": "5559192d13613607837a43d95470dea91cbc40b981e661d1541067c3a37a9184"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-3.stderr",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-3.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-4-command.json",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-4-command.json",
+    "sha256": "907943f4adcf0facddb929587b66a20cca80b5764abaeb0d8b762721da180f34"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-4-returncode.txt",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-4-returncode.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-4.json",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-4.json",
+    "sha256": "0a442c0d2d7791b0dcbd99c9e1d7ac0d9721baa678d021bafbcef670e17e7efa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-4.stderr",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-4.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-5-command.json",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-5-command.json",
+    "sha256": "37a09f9d027d576fa1c513d27038b9586cd936b58d3c672a27129247037c6b6f"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-5-returncode.txt",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-5-returncode.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-5.json",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-5.json",
+    "sha256": "a12d16d1898dffa291e743daeb41b3bea975f5f578e79337efee9f645fc5ebf2"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-1-trial-5.stderr",
+    "published": "evidence/run-3913/append-sweep/shape-1-trial-5.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-0-command.json",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-0-command.json",
+    "sha256": "49ca8b3c73b176e59bedb8ddc95b207e7e361f13d0fca239d3b7606d96b94b0b"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-0-returncode.txt",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-0-returncode.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-0.json",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-0.json",
+    "sha256": "9096c59e0694b00203a607f05f331eed4ff25022a16dbc580125f9d2001feb21"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-0.stderr",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-0.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-1-command.json",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-1-command.json",
+    "sha256": "97c584bc2cb73e39cd0d2783d5f1b337cfb1f54d8ae328f32d2fcbfdfd867e55"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-1-returncode.txt",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-1-returncode.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-1.json",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-1.json",
+    "sha256": "55c268c2f6409016c11521cbd14a40c1445fb43f57816edd0aefdb2d56c5b359"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-1.stderr",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-1.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-2-command.json",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-2-command.json",
+    "sha256": "6ca83801c10d5ce71b4522ca5a8f13850d1335bfb881b8195b72c4cbb9e830a7"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-2-returncode.txt",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-2-returncode.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-2.json",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-2.json",
+    "sha256": "707bb32dbaa6cd5a4c3bef316d89354871c8be7b77b334d05e2ca784b1c4ac39"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-2.stderr",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-2.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-3-command.json",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-3-command.json",
+    "sha256": "3b7665592203d32050203e13aebc905acb91aa7d2c060e4a3d3a9cc60f526763"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-3-returncode.txt",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-3-returncode.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-3.json",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-3.json",
+    "sha256": "90e13b5ba5d05455f1d877e0678d672278bd109242fc4bea17049096eba9e120"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-3.stderr",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-3.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-4-command.json",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-4-command.json",
+    "sha256": "d83ad29399aa80eba8ab99a2057b8acabef88d069db0db785bc23f7b3b0116c3"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-4-returncode.txt",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-4-returncode.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-4.json",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-4.json",
+    "sha256": "734f192da01fe2474445a16189a757f54afd986c6f7375e86d3d9e39e06b474c"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-4.stderr",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-4.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-5-command.json",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-5-command.json",
+    "sha256": "2b7a525cc54316645f4c2e50d23bd006f156ac9f116d98f3d85b546cb726f8d8"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-5-returncode.txt",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-5-returncode.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-5.json",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-5.json",
+    "sha256": "509e30654f797db932ab45ae34f14ee2588a76987a819d5fdad1d3c3ad59137a"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/append-sweep/shape-2-trial-5.stderr",
+    "published": "evidence/run-3913/append-sweep/shape-2-trial-5.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/bridge-libraries.txt",
+    "published": "evidence/run-3913/bridge-libraries.txt",
+    "sha256": "6dc86fbc585b32609ed7369b4be2063aedeae41332291f3c644648034e63a8e4"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/bridge-sha256.txt",
+    "published": "evidence/run-3913/bridge-sha256.txt",
+    "sha256": "56df620398a94b26a95e5a2f8955b559d294e7623b0d93cdeb03b9f4df73c879"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/build.txt",
+    "published": "evidence/run-3913/build.txt",
+    "sha256": "36c68595fd9ab7ee1d5f14fb2a4634bb486b8b0ab75fc6dc2e18b3896d864c4c"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/configure.txt",
+    "published": "evidence/run-3913/configure.txt",
+    "sha256": "cd672234b9e183fbdf5f64f609c4d36f3e32eb1bda23396dd11046751499da09"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/end-utc.txt",
+    "published": "evidence/run-3913/end-utc.txt",
+    "sha256": "9c9a109f6794ed7a7d56fd8ff4bc309aedc2f43f88b33fb3b2b3ab843486587a"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/exit-code.txt",
+    "published": "evidence/run-3913/exit-code.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/gpus.txt",
+    "published": "evidence/run-3913/gpus.txt",
+    "sha256": "40592e1f03e1c16281ce7d2c4ffbe7bb3b99aca0378fb21f96f586685853ae18"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/modules.txt",
+    "published": "evidence/run-3913/modules.txt",
+    "sha256": "e3bd1e17e89e56a096ef84f291c3ed621c243a9a11bc2e7fe0cef86e865a2625"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/nvcc.txt",
+    "published": "evidence/run-3913/nvcc.txt",
+    "sha256": "d039bce5999cd136f7ea930eee0408e108a8887b3ae7b0050de6071f20cd9817"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/run.log",
+    "published": "evidence/run-3913/run.log",
+    "sha256": "1828134059bc5a72a7ec8045e53933c4393ca9fb67cd6d383951cce590a037e5"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/source-sha256.txt",
+    "published": "evidence/run-3913/source-sha256.txt",
+    "sha256": "b1afaef43c3f515766eef80d18777501833030e23455169ece144f72cb431e79"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/start-utc.txt",
+    "published": "evidence/run-3913/start-utc.txt",
+    "sha256": "a958c50b575abca97a12f216deb6050e353aba18b4abd87e5ed07a97cde397ba"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/tests.txt",
+    "published": "evidence/run-3913/tests.txt",
+    "sha256": "ee009947cc040065a7e374d51df67cae33c0e15f26d82c43ce991d48fb56f4dd"
+  },
+  {
+    "job": "3913",
+    "snapshot": "20261130T024129Z-2136077",
+    "source": "results/remote/20261130T024129Z-2136077/results/cook-3913/torch-environment.json",
+    "published": "evidence/run-3913/torch-environment.json",
+    "sha256": "edbbd2f0b92816464af55e06a428fd227037bff25d2555b684f6a566ee2791e8"
   }
 ]

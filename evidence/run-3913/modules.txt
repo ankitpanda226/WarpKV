@@ -1,0 +1,7 @@
+
+Currently Loaded Modules:
+  1) cuda/12.6.3     3) ninja/1.13.0
+  2) cmake/3.31.10   4) pytorch-r580/2.13-cu126
+
+ 
+

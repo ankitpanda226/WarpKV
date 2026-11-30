@@ -1,0 +1,27 @@
+[ 33%] Building CUDA object CMakeFiles/warpkv.dir/kernels/main.cu.o
+[ 50%] Building CXX object CMakeFiles/reference_tests.dir/tests/reference_tests.cpp.o
+[ 50%] Building CUDA object CMakeFiles/warpkv_cuda.dir/kernels/torch_bridge.cu.o
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN11warpkv_cuda6finishEPKfPfii' for 'sm_75'
+ptxas info    : Function properties for _ZN11warpkv_cuda6finishEPKfPfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 35 registers, used 0 barriers, 376 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN11warpkv_cuda6decodeEPKfS1_S1_PKiPfiiiii' for 'sm_75'
+ptxas info    : Function properties for _ZN11warpkv_cuda6decodeEPKfS1_S1_PKiPfiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 412 bytes cmem[0]
+[ 66%] Linking CUDA shared library libwarpkv_cuda.so
+[ 66%] Built target warpkv_cuda
+[ 83%] Linking CXX executable reference_tests
+[ 83%] Built target reference_tests
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN11warpkv_cuda6finishEPKfPfii' for 'sm_75'
+ptxas info    : Function properties for _ZN11warpkv_cuda6finishEPKfPfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 35 registers, used 0 barriers, 376 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN11warpkv_cuda6decodeEPKfS1_S1_PKiPfiiiii' for 'sm_75'
+ptxas info    : Function properties for _ZN11warpkv_cuda6decodeEPKfS1_S1_PKiPfiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 412 bytes cmem[0]
+[100%] Linking CUDA executable warpkv
+[100%] Built target warpkv

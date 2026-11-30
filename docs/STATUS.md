@@ -1,5 +1,25 @@
 # Validation status — November 29, 2026
 
+## Incremental cache append verified — job 3913
+
+All 22 CTest checks and all 18 worker processes passed on T4 / Torch 2.13.0+cu126.
+All 27 source hashes matched, with 594 growing-prefix oracle checks and maximum
+recorded absolute error 4.47034836e-8. ABI 2 and fixed-storage append are validated.
+Append/repack median sequence times were 6.013/5.694, 6.101/6.460 and 20.460/22.755
+ms for the three predeclared shapes. The short case regressed; the middle case
+had overlapping ranges and mixed paired outcomes. No universal or model-level
+speedup is claimed. See RUN_3913.md for raw evidence and timing scope.
+
+## Incremental cache append prepared — GPU validation pending
+
+Reserved-capacity caches and append_kv_ update only incoming token rows without
+reallocating physical K/V or the page table. CPU roundtrip, boundary, pointer
+stability and rejected-input checks pass. All five local CTest groups pass.
+ABI 2 supports the reserved table stride; the GPU group now checks growing MHA,
+GQA and MQA prefixes on a side stream. append.sbatch retests the full suite and
+runs a separate 18-process append/repack study. No new GPU correctness or speedup
+claim is made until the fetched run is audited. See APPEND_CACHE.md.
+
 ## Eager PyTorch interface verified — job 3872
 
 All 22 tests passed on T4 with Torch 2.13.0+cu126, including native CUDA cases

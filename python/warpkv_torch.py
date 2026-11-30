@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import torch
 
-@dataclass(frozen=True)
+@dataclass
 class _PagedKV:
     _k: torch.Tensor
     _v: torch.Tensor
@@ -15,6 +15,7 @@ class _PagedKV:
     tokens: int
     kv_heads: int
     dim: int
+    capacity: int
 
     @property
     def kv_bytes(self):return (self._k.numel()+self._v.numel())*self._k.element_size()
@@ -32,7 +33,7 @@ def selected_splits(tokens,splits='auto'):
     return splits
 
 @torch.no_grad()
-def pack_kv(key,value,device=None):
+def pack_kv(key,value,device=None,capacity=None):
     """Pack dense [KV heads,tokens,dim] tensors once, outside decode timing.
 
     The private page table is generated in bounds and must not be modified.
@@ -43,7 +44,9 @@ def pack_kv(key,value,device=None):
     if key.requires_grad or value.requires_grad:raise ValueError('WarpKV adapter is inference-only')
     kv,tokens,dim=map(int,key.shape)
     if not 1<=kv<=32 or not 1<=tokens<=8192 or not 1<=dim<=256:raise ValueError('cache shape outside supported limits')
-    target=key.device if device is None else torch.device(device);pages=(tokens+15)//16;total=kv*pages
+    capacity=tokens if capacity is None else capacity
+    if type(capacity) is not int or not tokens<=capacity<=8192:raise ValueError("capacity must be an integer between tokens and 8192")
+    target=key.device if device is None else torch.device(device);pages=(capacity+15)//16;total=kv*pages
     table=torch.arange(total-1,-1,-1,dtype=torch.int64,device=target).reshape(kv,pages)
     def pack(x):
         padded=torch.zeros((kv,pages*16,dim),dtype=torch.float32,device=target)
@@ -51,7 +54,44 @@ def pack_kv(key,value,device=None):
         physical=torch.empty((total,16,dim),dtype=torch.float32,device=target)
         physical.index_copy_(0,table.flatten(),padded.reshape(total,16,dim))
         return physical
-    return _PagedKV(pack(key),pack(value),table.to(torch.int32).contiguous(),tokens,kv,dim)
+    return _PagedKV(pack(key),pack(value),table.to(torch.int32).contiguous(),tokens,kv,dim,capacity)
+
+@torch.no_grad()
+def empty_kv_cache(kv_heads,dim,capacity,device="cpu"):
+    """Allocate fixed storage for a single append-only sequence, initially empty."""
+    for name,n,limit in (("kv_heads",kv_heads,32),("dim",dim,256),("capacity",capacity,8192)):
+        if type(n) is not int or not 1<=n<=limit:raise ValueError(name+" outside supported limits")
+    pages=(capacity+15)//16;total=kv_heads*pages
+    table=torch.arange(total-1,-1,-1,dtype=torch.int32,device=device).reshape(kv_heads,pages)
+    k=torch.zeros((total,16,dim),dtype=torch.float32,device=device)
+    return _PagedKV(k,torch.zeros_like(k),table,0,kv_heads,dim,capacity)
+
+@torch.no_grad()
+def append_kv_(cache,key,value):
+    """Append [KV heads,new tokens,dim] in place; return the same cache.
+
+    Storage/table pointers stay fixed. Calls and decode must be serialized;
+    cross-stream dependencies are the caller's responsibility. Metadata advances
+    after enqueue, without a device synchronization. This is not a branching cache.
+    """
+    if not isinstance(cache,_PagedKV):raise TypeError("cache must come from a WarpKV factory")
+    if key.ndim!=3 or tuple(value.shape)!=tuple(key.shape) or key.shape[0]!=cache.kv_heads or key.shape[2]!=cache.dim:
+        raise ValueError("expected matching [KV heads,new tokens,dim] shapes")
+    if key.dtype!=torch.float32 or value.dtype!=torch.float32:raise TypeError("only FP32 K/V are supported")
+    if key.requires_grad or value.requires_grad:raise ValueError("WarpKV adapter is inference-only")
+    if key.device!=cache._k.device or value.device!=cache._k.device:raise ValueError("append tensors and cache must be on the same device")
+    count=key.shape[1]
+    if count<1 or cache.tokens+count>cache.capacity:raise ValueError("append exceeds capacity or is empty")
+    # Validate every contract before touching storage; select only new token rows.
+    positions=torch.arange(cache.tokens,cache.tokens+count,device=key.device)
+    rows=(cache._table[:,positions//16].long()*16+positions%16).flatten()
+    cache._k.view(-1,cache.dim).index_copy_(0,rows,key.reshape(-1,cache.dim))
+    cache._v.view(-1,cache.dim).index_copy_(0,rows,value.reshape(-1,cache.dim))
+    if key.device.type=="cuda":
+        stream=torch.cuda.current_stream(key.device)
+        for tensor in (key,value,cache._k,cache._v,cache._table):tensor.record_stream(stream)
+    cache.tokens+=count
+    return cache
 
 def unpack_kv(cache):
     """Materialize dense K/V; excluded from prepared baseline timing."""
@@ -60,7 +100,8 @@ def unpack_kv(cache):
     return unpack(cache._k),unpack(cache._v)
 
 def _validate(q,cache):
-    if not isinstance(cache,_PagedKV):raise TypeError('cache must come from pack_kv')
+    if not isinstance(cache,_PagedKV):raise TypeError('cache must come from a WarpKV factory')
+    if cache.tokens==0:raise ValueError('cannot decode an empty cache')
     if q.ndim!=2 or q.shape[1]!=cache.dim or not 1<=q.shape[0]<=32:raise ValueError('expected supported [query heads,dim] shape')
     if q.shape[0]<cache.kv_heads or q.shape[0]%cache.kv_heads:raise ValueError('query heads must be divisible by KV heads')
     if q.dtype!=torch.float32:raise TypeError('only FP32 queries are supported')
@@ -77,7 +118,7 @@ def make_workspace(q,cache,splits='auto'):
 def _library():
     path=os.environ.get('WARPKV_LIBRARY',str(Path(__file__).resolve().parents[1]/'build-torch/libwarpkv_cuda.so'))
     lib=ctypes.CDLL(str(Path(path).resolve()));lib.warpkv_cuda_abi_version.argtypes=[];lib.warpkv_cuda_abi_version.restype=ctypes.c_int
-    if lib.warpkv_cuda_abi_version()!=1:raise RuntimeError('unsupported WarpKV CUDA bridge ABI')
+    if lib.warpkv_cuda_abi_version()!=2:raise RuntimeError('unsupported WarpKV CUDA bridge ABI')
     lib.warpkv_decode_cuda.argtypes=[ctypes.c_void_p]*6+[ctypes.c_int]*7+[ctypes.c_void_p,ctypes.POINTER(ctypes.c_char),ctypes.c_size_t]
     lib.warpkv_decode_cuda.restype=ctypes.c_int
     return lib

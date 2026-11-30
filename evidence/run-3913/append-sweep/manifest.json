@@ -1,0 +1,46 @@
+{
+  "status": "complete",
+  "shapes": [
+    [
+      8,
+      2,
+      15,
+      64
+    ],
+    [
+      16,
+      4,
+      513,
+      128
+    ],
+    [
+      8,
+      1,
+      2048,
+      256
+    ]
+  ],
+  "steps": 33,
+  "trials": 6,
+  "library_sha256": "797253e215f6d54d85e079f1535eb6528ca39530900686fd245adc6e1ce25603",
+  "completed": [
+    "shape-0-trial-0",
+    "shape-0-trial-1",
+    "shape-0-trial-2",
+    "shape-0-trial-3",
+    "shape-0-trial-4",
+    "shape-0-trial-5",
+    "shape-1-trial-0",
+    "shape-1-trial-1",
+    "shape-1-trial-2",
+    "shape-1-trial-3",
+    "shape-1-trial-4",
+    "shape-1-trial-5",
+    "shape-2-trial-0",
+    "shape-2-trial-1",
+    "shape-2-trial-2",
+    "shape-2-trial-3",
+    "shape-2-trial-4",
+    "shape-2-trial-5"
+  ]
+}
