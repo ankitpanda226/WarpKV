@@ -1,5 +1,7 @@
 # WarpKV
 
+Maintained by [Ankit Panda](https://github.com/ankitpanda226).
+
 CUDA C++ paged decode attention with online stable softmax and Split-KV reduction.
 
 **Status:** MHA/GQA/MQA decode, memory checks, repeated benchmarks and a fixed
